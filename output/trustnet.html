@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <title>smile services</title>
+
+    <link type="text/css" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Mono:300,400,500,700">
+    <link href="/theme/css/main.css" rel="stylesheet">
+    <link href="/theme/icons/style.css" rel="stylesheet">
+
+
+
+    <meta property="og:locale" content="">
+    <meta property="og:site_name" content="smile services">
+    <link rel="icon" type="image/png" href="/theme/images/logo.svg">
+</head>
+
+<body>
+<nav>
+    <div class="left-side">
+        <a class="logo" href="/">
+            <img src="/theme/images/logo.svg" alt="">
+            SmileServices.dev
+        </a>
+    </div>
+    <div class="right-side">
+        <div class="menu-container" id="navbar-menu">
+            <ul class="nav-menu mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/trustnet.html">Showcases</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/#process">Work Process</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/blog">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link cta-button" onclick="openModal('modal-contact')">Contact</a>
+                </li>
+            </ul>
+        </div>
+        <div class="toggle-nav-menu" onclick="document.getElementById('navbar-menu').classList.toggle('open')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="12" viewBox="0 0 20 12" fill="none">
+                <path d="M0 0.137695H20V2.1377H0V0.137695Z" fill="black"/>
+                <path d="M4 5H20V7H4V5Z" fill="black"/>
+                <path d="M20 9.8623H8V11.8623H20V9.8623Z" fill="black"/>
+            </svg>
+        </div>
+    </div>
+</nav><div id="showcases">
+    <section class="bg bg-blue-2">
+        <div class="wrapper">
+            <div class="header">
+                <h2>Showcasing</h2>
+                <h3><a href="/trustnet.html">TrustNet</a></h3>
+                <div class="subheading">Identity for your product, without the PII in your database.
+                    TrustNet authenticates users over standard OpenID Connect and returns a pairwise
+                    subject plus only the claims each user approved &mdash; no personal data to store,
+                    no cross-service correlation, and a verifiable consent audit trail.</div>
+            </div>
+            <div class="project">
+                <div class="image">
+                    <a href="/trustnet.html">
+                        <img src="/theme/images/trustnet.png" alt="TrustNet homepage">
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="description">
+            <div class="technologies">
+                <img src="/theme/images/technologies/ory.svg" alt="Ory">
+                <img src="/theme/images/technologies/go.svg" alt="Go">
+                <img src="/theme/images/technologies/vault.svg" alt="HashiCorp Vault">
+                <img src="/theme/images/technologies/postgresql.svg" alt="PostgreSQL">
+                <img src="/theme/images/technologies/rabbitmq.svg" alt="RabbitMQ">
+                <img src="/theme/images/technologies/redis.svg" alt="Redis">
+                <img src="/theme/images/technologies/react.svg" alt="React">
+                <img src="/theme/images/technologies/caddy.svg" alt="Caddy">
+                <img src="/theme/images/technologies/cloudflare.svg" alt="Cloudflare">
+            </div>
+        </div>
+        <div class="description description-mobile">
+            <div class="technologies">
+                <div class="wrapper-technologies">
+                    <img src="/theme/images/technologies/ory.svg" alt="Ory">
+                    <img src="/theme/images/technologies/go.svg" alt="Go">
+                    <img src="/theme/images/technologies/vault.svg" alt="HashiCorp Vault">
+                </div>
+                <div class="wrapper-technologies">
+                    <img src="/theme/images/technologies/postgresql.svg" alt="PostgreSQL">
+                    <img src="/theme/images/technologies/rabbitmq.svg" alt="RabbitMQ">
+                    <img src="/theme/images/technologies/redis.svg" alt="Redis">
+                </div>
+                <div class="wrapper-technologies">
+                    <img src="/theme/images/technologies/react.svg" alt="React">
+                    <img src="/theme/images/technologies/caddy.svg" alt="Caddy">
+                    <img src="/theme/images/technologies/cloudflare.svg" alt="Cloudflare">
+                </div>
+            </div>
+        </div>
+    </section>
+</div><section id="section-accordion">
+    <div class="accordion-title">
+        <h1>Featured</h1>
+    </div>
+    <div class="accordion-container" id="trustnet-accordion">
+        <div class="accordion-item open">
+            <div class="title">Identity without the PII</div>
+            <div class="content">
+                <p>Most applications store names, emails and birth dates because authentication and identity
+                    representation are welded together. TrustNet separates them: your service stores a stable,
+                    <span class="highlight">pairwise pseudonymous subject</span> and its own business data &mdash;
+                    nothing else.</p>
+                <p>When a rule needs a verified fact, TrustNet brokers it. You can require
+                    <span class="highlight">verified_phone</span>, <span class="highlight">verified_address</span> or
+                    <span class="highlight">verified_over_18</span> and receive <span class="highlight">true</span>,
+                    while the number, address or birth date never crosses the boundary.</p>
+                <div class="subsection">
+                    <h4>What your database holds</h4>
+                    <ul class="styled">
+                        <li>A pairwise subject &mdash; stable, but different for every service</li>
+                        <li>Your permissions and your own business data</li>
+                        <li>No names, emails, phone numbers or birth dates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="title">Standard OpenID Connect &mdash; no SDK, no lock-in</div>
+            <div class="content">
+                <p>TrustNet is a standard OpenID Connect provider. Point NextAuth, Passport, Spring Security or any
+                    OIDC client at the discovery document and integrate once &mdash; no proprietary SDK and no
+                    per-organization consent code to build.</p>
+                <p>Discovery is served at
+                    <span class="highlight">https://id.trustnet.app/.well-known/openid-configuration</span> with
+                    <span class="highlight">pairwise</span> subject types and RS256 ID tokens, so the wire protocol is
+                    plain RFC 6749 / OIDC Core and stays library-agnostic.</p>
+                <div class="subsection">
+                    <h4>Why it matters</h4>
+                    <ul class="styled">
+                        <li>Drop-in support for existing OIDC clients</li>
+                        <li>Deterministic pairwise subjects prevent cross-service correlation</li>
+                        <li>No custom authentication code to own or maintain</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="title">Encrypted at rest, blind on lookup</div>
+            <div class="content">
+                <p>Identity data is <span class="highlight">envelope-encrypted</span> before it reaches the personas
+                    database, so a database dump yields ciphertext rather than identities. Lookups by value go through
+                    an <span class="highlight">HMAC blind index</span> instead of a plaintext column: equality searches
+                    work, the value stays hidden.</p>
+                <p>The one secret that could correlate personas &mdash; the pairwise salt &mdash; lives in
+                    <span class="highlight">HashiCorp Vault</span> and never in code, config or the database.</p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="title">A consent trail you can prove</div>
+            <div class="content">
+                <p>Every consent grant, access and revocation is written to an
+                    <span class="highlight">append-only, tamper-evident log</span>. Entries record claim names,
+                    personas, clients and timestamps &mdash; never the values &mdash; so the audit trail can prove
+                    consent without becoming a second copy of the data.</p>
+                <p>The log is Merkle-anchored and exportable as CSV or JSON-LD for a DPO audit, with signed tree heads
+                    for integrity.</p>
+                <div class="subsection">
+                    <h4>What an export contains</h4>
+                    <ul class="styled">
+                        <li>Claim names &mdash; never claim values</li>
+                        <li>Persona, client and timestamp for each decision</li>
+                        <li>A signed history your DPO can verify</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="title">Consent escalation without re-integration</div>
+            <div class="content">
+                <p>Requirements change. When your service needs a claim the user has not shared yet, TrustNet runs the
+                    escalation flow: the user sees exactly the new claim and its reason, and approves or declines it.
+                    Already-granted claims stay granted.</p>
+                <p>Decline is a first-class outcome: you receive the claim as absent, never a partial leak, and the
+                    decision is recorded <span class="highlight">per claim and per service</span>.</p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="title">Secrets that never enter code or config</div>
+            <div class="content">
+                <p>Envelope-encryption keys, the pairwise salt and signing keys live in
+                    <span class="highlight">Vault Transit</span>. Runtime configuration references key identifiers, not
+                    raw cryptographic material, so there is zero key material on disk.</p>
+                <p>The Vault engine is network-isolated and reachable only by the Go services through restricted
+                    service tokens.</p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="title">A durable event backbone</div>
+            <div class="content">
+                <p>Auth events, disclosure reads and kill-switch webhooks move through
+                    <span class="highlight">RabbitMQ</span> as durable, deduplicated messages that survive restarts.
+                    Consumers can retry without double-processing.</p>
+                <p>The result is at-least-once delivery with idempotent handlers &mdash; an audit pipeline that does
+                    not lose events when a service restarts.</p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="title">Segregated data stores by design</div>
+            <div class="content">
+                <p>TrustNet runs <span class="highlight">three segregated PostgreSQL databases</span> &mdash; one each
+                    for Ory Hydra, Ory Kratos and personas &mdash; with no shared schemas. Consent and audit tables are
+                    append-only.</p>
+                <p><span class="highlight">Redis</span> handles sliding-window rate limits, session coordination and
+                    short-lived disclosure-read batches, keeping hot-path state out of the transactional databases.</p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="title">Edge delivery with a small, auditable config</div>
+            <div class="content">
+                <p>The public surface is served through <span class="highlight">Caddy</span> with automatic TLS and a
+                    small, auditable reverse-proxy config, while <span class="highlight">Cloudflare</span> provides edge
+                    caching, WAF rules and DDoS mitigation in front of the origin.</p>
+                <p>Every boundary enforces an explicit cryptographic contract: the browser never receives the pairwise
+                    salt, and internal calls to the identity engine use mTLS.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    document.addEventListener("DOMContentLoaded", (event) => {
+        Array.from(document.getElementById('trustnet-accordion').children)
+            .map(child => child.getElementsByClassName('title')[0]
+                .addEventListener('click', e => {
+                    Array.from(document.getElementById('trustnet-accordion').children).map(el => el.classList.remove('open'));
+                    e.target.parentNode.classList.toggle('open');
+                })
+            )
+    });
+</script>
+<section class="cta cta-noodles">
+    <div id="cta">
+        <section class="bg bg-cta">
+            <div class="wrapper-cta">
+                <div class="header header-cta">
+                    <a class="logo" href="/">
+                        <img src="/theme/images/logo_cta.png" alt="">
+                    </a>
+                    <h2>What’s your Project About?</h2>
+                    <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+
+<a onclick="openModal('modal-project')" class="cta-button">Tell Us About Your Project</a>                </div>
+                <div class="project">
+                    <div class="image">
+                        <a>
+                            <img src="/theme/images/abstract_cta.png" alt="">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
+<footer>
+    <div class="left-side">
+        <a class="logo" href="/">
+            <img src="/theme/images/logo.svg" alt="">
+            SmileServices.dev
+        </a>
+        <div class="small">© 2020, smileservices.dev All Rights Reserved.</div>
+    </div>
+    <div class="right-side">
+        <a href="/#showcases">Showcases</a>
+        <a href="/#process">Work Process</a>
+        <a href="/blog">Blog</a>
+        <a onclick="openModal('modal-contact')">Contact</a>
+    </div>
+</footer><div class="modal-container" onclick="closeModal()">
+<div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close icon-close" onclick="closeModal()"></span>
+<div class="content" id="modal-project">
+    <div class="header">
+        <h3>What's Your Project Like?</h3>
+        <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+    </div>
+
+    <form action="https://formspree.io/mnqgorpj" method="POST">
+        <input type="email" name="_replyto" required placeholder="your email"/>
+        <textarea name="message" cols="30" rows="7" placeholder="your message" required></textarea>
+        <button>Send</button>
+    </form>
+</div>
+</div>
+</div><div class="modal-container" onclick="closeModal()">
+<div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close icon-close" onclick="closeModal()"></span>
+<div class="content" id="modal-contact">
+    <div class="header">
+        <h3>We'll Respond ASAP</h3>
+        <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+    </div>
+
+    <form action="https://formspree.io/mnqgorpj" method="POST">
+        <input type="email" name="_replyto" required placeholder="your email"/>
+        <textarea name="message" cols="30" rows="4" placeholder="your message" required></textarea>
+        <button>Send</button>
+    </form>
+
+    <div class="company-info">
+        <div class="header">
+            <h4>SC Smile Services SRL</h4>
+            <p>Registered in EU, Romania</p>
+            <p>Bucharest, Aleea Zorelelor no 6</p>
+        </div>
+        <div class="subheading">
+            <p>Operating since December 2009</p>
+            <p>VAT - VIES RO26286942</p>
+        </div>
+    </div>
+</div>
+</div>
+</div><script>
+    function openModal(id) {
+        document.getElementsByTagName('body')[0].classList.add('has-modal');
+        document.getElementById(id).parentNode.parentNode.classList.add('open');
+    }
+    function closeModal() {
+        document.getElementsByTagName('body')[0].classList.remove('has-modal');
+        Array.from(document.getElementsByClassName('modal-container open'))
+            .map(modal=>modal.classList.remove('open'));
+    }
+</script>
+</body>
+
+</html>

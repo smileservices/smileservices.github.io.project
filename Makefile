@@ -10,6 +10,11 @@ PUBLISHCONF=$(BASEDIR)/publishconf.py
 
 GITHUB_PAGES_BRANCH=gh-pages
 
+DEPLOY_REPO ?= git@github.com:smileservices/smileservices.github.io.git
+DEPLOY_BRANCH ?= main
+DEPLOY_DIR ?= $(BASEDIR)/.deploy
+DEPLOY_MSG ?= Deploy site $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
+
 
 DEBUG ?= 0
 ifeq ($(DEBUG), 1)
@@ -29,6 +34,7 @@ help:
 	@echo '   make clean                          remove the generated files         '
 	@echo '   make regenerate                     regenerate files upon modification '
 	@echo '   make publish                        generate using production settings '
+	@echo '   make deploy                         build and push output to the Pages repo '
 	@echo '   make serve [PORT=8000]              serve site at http://localhost:8000'
 	@echo '   make serve-global [SERVER=0.0.0.0]  serve (as root) to $(SERVER):80    '
 	@echo '   make devserver [PORT=8000]          serve and regenerate together      '
@@ -78,5 +84,23 @@ github: publish
 	ghp-import -m "Generate Pelican site" -b $(GITHUB_PAGES_BRANCH) $(OUTPUTDIR)
 	git push origin $(GITHUB_PAGES_BRANCH)
 
+deploy: html
+	@echo ">> Deploying $(OUTPUTDIR) to $(DEPLOY_REPO) ($(DEPLOY_BRANCH))"
+	@rm -rf $(DEPLOY_DIR)
+	@git clone --depth 1 --branch $(DEPLOY_BRANCH) $(DEPLOY_REPO) $(DEPLOY_DIR)
+	@rsync -a --delete \
+		--exclude='.git/' \
+		--exclude='.gitmodules' \
+		--exclude='uikit' \
+		$(OUTPUTDIR)/ $(DEPLOY_DIR)/
+	@git -C $(DEPLOY_DIR) add -A
+	@if git -C $(DEPLOY_DIR) diff --cached --quiet; then \
+		echo ">> Nothing to deploy"; \
+	else \
+		git -C $(DEPLOY_DIR) commit -m "$(DEPLOY_MSG)"; \
+		git -C $(DEPLOY_DIR) push origin $(DEPLOY_BRANCH); \
+	fi
+	@rm -rf $(DEPLOY_DIR)
 
-.PHONY: html help clean regenerate serve serve-global devserver publish github
+
+.PHONY: html help clean regenerate serve serve-global devserver publish github deploy

@@ -120,12 +120,11 @@
 </ol>
 <h3>Initial setup</h3>
 <p>Create user with sudo rights</p>
-<div class="highlight"><pre><span></span>adduser <span class="o">{</span>name<span class="o">}</span>
-paswd <span class="o">{</span>name<span class="o">}</span>
-usermod -aG sudo <span class="o">{</span>name<span class="o">}</span>
-su <span class="o">{</span>name<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>adduser<span class="w"> </span><span class="o">{</span>name<span class="o">}</span>
+paswd<span class="w"> </span><span class="o">{</span>name<span class="o">}</span>
+usermod<span class="w"> </span>-aG<span class="w"> </span>sudo<span class="w"> </span><span class="o">{</span>name<span class="o">}</span>
+su<span class="w"> </span><span class="o">{</span>name<span class="o">}</span>
+</code></pre></div>
 
 <p>Once we have the user set up, there are still a few steps to take care of:</p>
 <ul>
@@ -134,20 +133,19 @@ su <span class="o">{</span>name<span class="o">}</span>
 <li>Create user for each app</li>
 </ul>
 <h3>Install python,django,virtualenv,nginx,gunicorn</h3>
-<div class="highlight"><pre><span></span>sudo apt-get update
-sudo apt-get -y upgrade
-sudo apt install certbot
-sudo apt install python-certbot-nginx
-sudo apt-get -y install build-essential libpq-dev python-dev
-sudo apt-get -y install postgresql postgresql-contrib
-sudo apt-get -y install nginx
-sudo apt-get -y install supervisor
-sudo systemctl <span class="nb">enable</span> supervisor
-sudo systemctl start supervisor
-sudo apt-get -y install python3-virtualenv
-sudo apt-get -y install python3-pip
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>-y<span class="w"> </span>upgrade
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>certbot
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python-certbot-nginx
+sudo<span class="w"> </span>apt-get<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>libpq-dev<span class="w"> </span>python-dev
+sudo<span class="w"> </span>apt-get<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>postgresql<span class="w"> </span>postgresql-contrib
+sudo<span class="w"> </span>apt-get<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>nginx
+sudo<span class="w"> </span>apt-get<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>supervisor
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>supervisor
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>supervisor
+sudo<span class="w"> </span>apt-get<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>python3-virtualenv
+sudo<span class="w"> </span>apt-get<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>python3-pip
+</code></pre></div>
 
 <p>Some projects might require install an optional memory key-value database for caching like Redis</p>
 <h3>Set up django project</h3>
@@ -156,49 +154,44 @@ sudo apt-get -y install python3-pip
 <li>Create linux user for app <code>adduser {username}</code></li>
 <li>Create <a href="https://docs.python.org/3/library/venv.html">virtual env</a> in <code>~/www/{project_name}</code></li>
 </ul>
-<div class="highlight"><pre><span></span>python3 -m venv <span class="o">{</span>project_name<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span><span class="o">{</span>project_name<span class="o">}</span>
+</code></pre></div>
 
 <ul>
 <li>Activate the venv </li>
 </ul>
-<div class="highlight"><pre><span></span><span class="nb">source</span> ~/www/<span class="o">{</span>project_name<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>~/www/<span class="o">{</span>project_name<span class="o">}</span>
+</code></pre></div>
 
 <ul>
 <li>Alone repo in ~/www/{project_name}/repo</li>
 <li>Install requirements</li>
 </ul>
-<div class="highlight"><pre><span></span>pip install -r repo/requirements.txt
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>repo/requirements.txt
+</code></pre></div>
 
 <ul>
 <li>Create .env file (if project requires it)</li>
 <li>Collectstatic and create superuser</li>
 </ul>
-<div class="highlight"><pre><span></span>python manage.py collectstatic
-python manage.py makemigrations
-python manage.py migrate
-python manage.py createsuperuser
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>manage.py<span class="w"> </span>collectstatic
+python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations
+python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
+</code></pre></div>
 
 <h3>Set up PostgreSQL</h3>
-<div class="highlight"><pre><span></span>sudo apt-get -y install build-essential libpq-dev python-dev
-sudo apt-get -y install postgresql postgresql-contrib
-su - postgres
-createuser <span class="o">{</span>db_username<span class="o">}</span>
-createdb <span class="o">{</span>db_name<span class="o">}</span> --owner <span class="o">{</span>db_username<span class="o">}</span>
-psql -c <span class="s2">&quot;ALTER USER {db_username} WITH PASSWORD &#39;{password}&#39;&quot;</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>libpq-dev<span class="w"> </span>python-dev
+sudo<span class="w"> </span>apt-get<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>postgresql<span class="w"> </span>postgresql-contrib
+su<span class="w"> </span>-<span class="w"> </span>postgres
+createuser<span class="w"> </span><span class="o">{</span>db_username<span class="o">}</span>
+createdb<span class="w"> </span><span class="o">{</span>db_name<span class="o">}</span><span class="w"> </span>--owner<span class="w"> </span><span class="o">{</span>db_username<span class="o">}</span>
+psql<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;ALTER USER {db_username} WITH PASSWORD &#39;{password}&#39;&quot;</span>
+</code></pre></div>
 
 <h3>Set up Gunicorn (acting as proxyserver)</h3>
 <p>Create gunicorn_start file in {app root}/bin/</p>
-<div class="highlight"><pre><span></span><span class="c1"># gunicorn_start file</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># gunicorn_start file</span>
 <span class="c1">#!/bin/bash</span>
 
 <span class="nv">NAME</span><span class="o">=</span><span class="s2">&quot;memeashirt.smile-services.ro&quot;</span>
@@ -211,27 +204,25 @@ psql -c <span class="s2">&quot;ALTER USER {db_username} WITH PASSWORD &#39;{pass
 <span class="nv">DJANGO_WSGI_MODULE</span><span class="o">=</span>main.wsgi
 <span class="nv">LOG_LEVEL</span><span class="o">=</span>error
 
-<span class="nb">cd</span> <span class="nv">$DIR</span>
-<span class="nb">source</span> ../bin/activate
+<span class="nb">cd</span><span class="w"> </span><span class="nv">$DIR</span>
+<span class="nb">source</span><span class="w"> </span>../bin/activate
 
-<span class="nb">export</span> <span class="nv">DJANGO_SETTINGS_MODULE</span><span class="o">=</span><span class="nv">$DJANGO_SETTINGS_MODULE</span>
-<span class="nb">export</span> <span class="nv">PYTHONPATH</span><span class="o">=</span><span class="nv">$DIR</span>:<span class="nv">$PYTHONPATH</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">DJANGO_SETTINGS_MODULE</span><span class="o">=</span><span class="nv">$DJANGO_SETTINGS_MODULE</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="nv">$DIR</span>:<span class="nv">$PYTHONPATH</span>
 
-<span class="nb">exec</span> ../bin/gunicorn <span class="si">${</span><span class="nv">DJANGO_WSGI_MODULE</span><span class="si">}</span>:application <span class="se">\</span>
-  --name <span class="nv">$NAME</span> <span class="se">\</span>
-  --workers <span class="nv">$WORKERS</span> <span class="se">\</span>
-  --user<span class="o">=</span><span class="nv">$USER</span> <span class="se">\</span>
-  --group<span class="o">=</span><span class="nv">$GROUP</span> <span class="se">\</span>
-  --bind<span class="o">=</span><span class="nv">$BIND</span> <span class="se">\</span>
-  --log-level<span class="o">=</span><span class="nv">$LOG_LEVEL</span> <span class="se">\</span>
-  --log-file<span class="o">=</span>-
-</pre></div>
-
+<span class="nb">exec</span><span class="w"> </span>../bin/gunicorn<span class="w"> </span><span class="si">${</span><span class="nv">DJANGO_WSGI_MODULE</span><span class="si">}</span>:application<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span><span class="nv">$NAME</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--workers<span class="w"> </span><span class="nv">$WORKERS</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--user<span class="o">=</span><span class="nv">$USER</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--group<span class="o">=</span><span class="nv">$GROUP</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--bind<span class="o">=</span><span class="nv">$BIND</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--log-level<span class="o">=</span><span class="nv">$LOG_LEVEL</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--log-file<span class="o">=</span>-
+</code></pre></div>
 
 <p>Make it executable</p>
-<div class="highlight"><pre><span></span>chmod u+x bin/gunicorn_start
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>chmod<span class="w"> </span>u+x<span class="w"> </span>bin/gunicorn_start
+</code></pre></div>
 
 <ul>
 <li>Create empty directory 'run' where gunicorn.sock will be created</li>
@@ -240,78 +231,73 @@ psql -c <span class="s2">&quot;ALTER USER {db_username} WITH PASSWORD &#39;{pass
 <p><strong>Add gunicorn to supervisor or systemd</strong></p>
 <p>This step is required for making sure django app is run even if it stops
 - Set up supervisor /etc/supervisor/conf.d/{name}.conf</p>
-<div class="highlight"><pre><span></span><span class="o">[</span>program:<span class="o">{</span>name<span class="o">}]</span>
+<div class="highlight"><pre><span></span><code><span class="o">[</span>program:<span class="o">{</span>name<span class="o">}]</span>
 <span class="nv">command</span><span class="o">=</span>/home/<span class="o">{</span>user<span class="o">}</span>/www/<span class="o">{</span>dir<span class="o">}</span>/bin/gunicorn_start
 <span class="nv">user</span><span class="o">={</span>user<span class="o">}</span>
 <span class="nv">autostart</span><span class="o">=</span><span class="nb">true</span>
 <span class="nv">autorestart</span><span class="o">=</span><span class="nb">true</span>
 <span class="nv">redirect_stderr</span><span class="o">=</span><span class="nb">true</span>
 <span class="nv">stdout_logfile</span><span class="o">=</span>/home/<span class="o">{</span>user<span class="o">}</span>/www/memeashirt/logs/gunicorn-error.log
-</pre></div>
-
+</code></pre></div>
 
 <ul>
 <li>Add the new task to supervisor</li>
 </ul>
-<div class="highlight"><pre><span></span>sudo supervisorctl reread
-sudo supervisorctl update
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>supervisorctl<span class="w"> </span>reread
+sudo<span class="w"> </span>supervisorctl<span class="w"> </span>update
+</code></pre></div>
 
 <h3>Set up nginx</h3>
 <p>Create vhost file in /etc/nginx/sites-available/{name}</p>
-<div class="highlight"><pre><span></span>upstream app_memeashirt_test <span class="o">{</span>                                                                    
-    server unix:/home/smileservices/www/memeashirt.smile-services.ro/run/gunicorn.sock <span class="nv">fail_timeout</span><span class="o">=</span><span class="m">0</span><span class="p">;</span>
-<span class="o">}</span>                                                                                                 
+<div class="highlight"><pre><span></span><code>upstream<span class="w"> </span>app_memeashirt_test<span class="w"> </span><span class="o">{</span><span class="w">                                                                    </span>
+<span class="w">    </span>server<span class="w"> </span>unix:/home/smileservices/www/memeashirt.smile-services.ro/run/gunicorn.sock<span class="w"> </span><span class="nv">fail_timeout</span><span class="o">=</span><span class="m">0</span><span class="p">;</span>
+<span class="o">}</span><span class="w">                                                                                                 </span>
 
-server <span class="o">{</span>                                                                                          
+server<span class="w"> </span><span class="o">{</span><span class="w">                                                                                          </span>
 
-    <span class="c1"># add here the ip address of your server                                                      </span>
-    <span class="c1"># or a domain pointing to that ip (like example.com or www.example.com)                       </span>
-    server_name memeashirt.smile-services.ro<span class="p">;</span>                                                     
+<span class="w">    </span><span class="c1"># add here the ip address of your server                                                      </span>
+<span class="w">    </span><span class="c1"># or a domain pointing to that ip (like example.com or www.example.com)                       </span>
+<span class="w">    </span>server_name<span class="w"> </span>memeashirt.smile-services.ro<span class="p">;</span><span class="w">                                                     </span>
 
-    keepalive_timeout <span class="m">5</span><span class="p">;</span>                                                                          
-    client_max_body_size 4G<span class="p">;</span>                                                                      
+<span class="w">    </span>keepalive_timeout<span class="w"> </span><span class="m">5</span><span class="p">;</span><span class="w">                                                                          </span>
+<span class="w">    </span>client_max_body_size<span class="w"> </span>4G<span class="p">;</span><span class="w">                                                                      </span>
 
-    access_log /home/smileservices/www/memeashirt/logs/nginx-access.log<span class="p">;</span>                          
-    error_log /home/smileservices/www/memeashirt/logs/nginx-error.log<span class="p">;</span>                            
+<span class="w">    </span>access_log<span class="w"> </span>/home/smileservices/www/memeashirt/logs/nginx-access.log<span class="p">;</span><span class="w">                          </span>
+<span class="w">    </span>error_log<span class="w"> </span>/home/smileservices/www/memeashirt/logs/nginx-error.log<span class="p">;</span><span class="w">                            </span>
 
-    location /static/ <span class="o">{</span>                                                                           
-        <span class="nb">alias</span> /home/smileservices/www/memeashirt/repo/static_col/<span class="p">;</span>                                
-    <span class="o">}</span>                                                                                             
+<span class="w">    </span>location<span class="w"> </span>/static/<span class="w"> </span><span class="o">{</span><span class="w">                                                                           </span>
+<span class="w">        </span><span class="nb">alias</span><span class="w"> </span>/home/smileservices/www/memeashirt/repo/static_col/<span class="p">;</span><span class="w">                                </span>
+<span class="w">    </span><span class="o">}</span><span class="w">                                                                                             </span>
 
-    <span class="c1"># checks for static file, if not found proxy to app                                           </span>
-    location / <span class="o">{</span>                                                                                  
-        try_files <span class="nv">$uri</span> @proxy_to_app<span class="p">;</span>                                                             
-    <span class="o">}</span>                                                                                             
+<span class="w">    </span><span class="c1"># checks for static file, if not found proxy to app                                           </span>
+<span class="w">    </span>location<span class="w"> </span>/<span class="w"> </span><span class="o">{</span><span class="w">                                                                                  </span>
+<span class="w">        </span>try_files<span class="w"> </span><span class="nv">$uri</span><span class="w"> </span>@proxy_to_app<span class="p">;</span><span class="w">                                                             </span>
+<span class="w">    </span><span class="o">}</span><span class="w">                                                                                             </span>
 
-    location @proxy_to_app <span class="o">{</span>                                                                      
-      proxy_set_header X-Forwarded-For <span class="nv">$proxy_add_x_forwarded_for</span><span class="p">;</span>                                
-      proxy_set_header Host <span class="nv">$http_host</span><span class="p">;</span>                                                           
-      proxy_redirect off<span class="p">;</span>                                                                         
-      proxy_pass http://app_memeashirt_test<span class="p">;</span>                                                      
-      auth_basic <span class="s2">&quot;Restricted Access&quot;</span><span class="p">;</span>                                                             
-      auth_basic_user_file /etc/nginx/memeashirt.htpasswd<span class="p">;</span>                                        
-    <span class="o">}</span>                                                                                             
-<span class="o">}</span>                                                                                                 
-</pre></div>
-
+<span class="w">    </span>location<span class="w"> </span>@proxy_to_app<span class="w"> </span><span class="o">{</span><span class="w">                                                                      </span>
+<span class="w">      </span>proxy_set_header<span class="w"> </span>X-Forwarded-For<span class="w"> </span><span class="nv">$proxy_add_x_forwarded_for</span><span class="p">;</span><span class="w">                                </span>
+<span class="w">      </span>proxy_set_header<span class="w"> </span>Host<span class="w"> </span><span class="nv">$http_host</span><span class="p">;</span><span class="w">                                                           </span>
+<span class="w">      </span>proxy_redirect<span class="w"> </span>off<span class="p">;</span><span class="w">                                                                         </span>
+<span class="w">      </span>proxy_pass<span class="w"> </span>http://app_memeashirt_test<span class="p">;</span><span class="w">                                                      </span>
+<span class="w">      </span>auth_basic<span class="w"> </span><span class="s2">&quot;Restricted Access&quot;</span><span class="p">;</span><span class="w">                                                             </span>
+<span class="w">      </span>auth_basic_user_file<span class="w"> </span>/etc/nginx/memeashirt.htpasswd<span class="p">;</span><span class="w">                                        </span>
+<span class="w">    </span><span class="o">}</span><span class="w">                                                                                             </span>
+<span class="o">}</span><span class="w">                                                                                                 </span>
+</code></pre></div>
 
 <p>Make a soft symlink to enable the virtual block </p>
-<div class="highlight"><pre><span></span>ln -s /etc/ngnix/sites-available/<span class="o">{</span>name<span class="o">}</span> /etc/nginx/sites-enabled/<span class="o">{</span>name<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>ln<span class="w"> </span>-s<span class="w"> </span>/etc/ngnix/sites-available/<span class="o">{</span>name<span class="o">}</span><span class="w"> </span>/etc/nginx/sites-enabled/<span class="o">{</span>name<span class="o">}</span>
+</code></pre></div>
 
 <p>Check the nginx configuration and restart it</p>
-<div class="highlight"><pre><span></span>sudo nginx -t
-sudo service nginx restart
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>nginx<span class="w"> </span>-t
+sudo<span class="w"> </span>service<span class="w"> </span>nginx<span class="w"> </span>restart
+</code></pre></div>
 
 <h3>Set up ssl</h3>
 <p>We'll create the SSL certificate ourselves, for free, using <code>certbot</code></p>
-<div class="highlight"><pre><span></span>sudo certbot --nginx -d <span class="o">{</span>domain name<span class="o">}</span> 
-</pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>certbot<span class="w"> </span>--nginx<span class="w"> </span>-d<span class="w"> </span><span class="o">{</span>domain<span class="w"> </span>name<span class="o">}</span><span class="w"> </span>
+</code></pre></div>
         <div class="tags">
 <a href="/tag/linux.html">linux</a><a href="/tag/django.html">django</a><a href="/tag/unix.html">unix</a><a href="/tag/deployment.html">deployment</a><a href="/tag/ssl.html">ssl</a><a href="/tag/certbot.html">certbot</a><a href="/tag/postgresql.html">postgresql</a><a href="/tag/nginx.html">nginx</a>        </div>
     </div>

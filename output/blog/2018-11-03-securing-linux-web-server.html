@@ -115,22 +115,19 @@
 <h3>Securing ssh access</h3>
 <p>SSH settings are found at /etc/ssh/sshd_config:
 Restart ssh daemon</p>
-<div class="highlight"><pre><span></span>PasswordAuthentication no
-Port <span class="o">{</span>newport<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>PasswordAuthentication<span class="w"> </span>no
+Port<span class="w"> </span><span class="o">{</span>newport<span class="o">}</span>
+</code></pre></div>
 
 <p>Restart ssh service</p>
-<div class="highlight"><pre><span></span>sudo systemctl restart sshd
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>sshd
+</code></pre></div>
 
 <p>Enable firewall</p>
-<div class="highlight"><pre><span></span>sudo ufw <span class="nb">enable</span>
-sudo ufw allow <span class="o">{</span>ssh_port<span class="o">}</span>
-sudo ufw allow <span class="m">80</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span>
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="o">{</span>ssh_port<span class="o">}</span>
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">80</span>
+</code></pre></div>
 
 <h3>Blocking SPAM requests with fail2ban</h3>
 <p>Fail2ban scans log files (e.g. /var/log/apache/error_log) and bans IPs that show the malicious signs -- too many password failures, seeking for exploits, etc. Generally Fail2Ban is then used to update firewall rules to reject the IP addresses for a specified amount of time, although any arbitrary other action (e.g. sending an email) could also be configured. Out of the box Fail2Ban comes with filters for various services (apache, courier, ssh, etc).
@@ -147,34 +144,40 @@ Fail2Ban is able to reduce the rate of incorrect authentications attempts howeve
 <li>jails: main point to configure what filter to use on which log files</li>
 </ul>
 <p><strong>Step1 : install</strong></p>
-<div class="highlight"><pre><span></span>sudo apt-get update
-sudo apt-get install fail2ban
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>fail2ban
+</code></pre></div>
 
 <p><strong>Step2 : create jail file</strong></p>
 <ol>
 <li>create /etc/fail2ban/jail.local</li>
 <li>Restart <code>systemctl restart fail2ban</code></li>
 </ol>
-<div class="highlight"><pre><span></span><span class="o">[</span>nginx-botsearch<span class="o">]</span>
+<div class="highlight"><pre><span></span><code><span class="o">[</span>nginx-botsearch<span class="o">]</span>
 
-<span class="nv">enabled</span>   <span class="o">=</span> <span class="nb">true</span>
-<span class="nv">port</span>      <span class="o">=</span> http,https
-<span class="nv">filter</span>    <span class="o">=</span> nginx-botsearch
-<span class="nv">logpath</span>   <span class="o">=</span> /var/www/logs/nginx-access.log
-<span class="nv">maxretry</span>  <span class="o">=</span> <span class="m">3</span>
-<span class="nv">banaction</span> <span class="o">=</span> iptables-multiport
-<span class="nv">findtime</span>  <span class="o">=</span> <span class="m">360</span>
-<span class="nv">bantime</span>   <span class="o">=</span> <span class="m">360</span>
-</pre></div>
-
+<span class="nv">enabled</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span>
+<span class="nv">port</span><span class="w">      </span><span class="o">=</span><span class="w"> </span>http,https
+<span class="nv">filter</span><span class="w">    </span><span class="o">=</span><span class="w"> </span>nginx-botsearch
+<span class="nv">logpath</span><span class="w">   </span><span class="o">=</span><span class="w"> </span>/var/www/logs/nginx-access.log
+<span class="nv">maxretry</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="m">3</span>
+<span class="nv">banaction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>iptables-multiport
+<span class="nv">findtime</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="m">360</span>
+<span class="nv">bantime</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="m">360</span>
+</code></pre></div>
 
 <p><strong>Checking filters</strong></p>
 <p>Use to check how many entries the selected filter will ban
 <code>fail2ban-regex {log path} {filter path}</code></p>
 <p><strong>Checking jail status</strong></p>
 <p><code>fail2ban-client status {jail name}</code></p>
+<h3>Making sure Docker and <code>ufw</code> work well together</h3>
+<p>Docker changes your iptables on its own, which doesn't play well with ufw status. 
+Possible solutions:</p>
+<ol>
+<li>Stop using the -p flag. Use docker linking or docker networks instead.</li>
+<li>Bind containers locally so they are not exposed outside your machine: 
+<code>docker run -p 127.0.0.1:8080:8080 ...</code></li>
+</ol>
         <div class="tags">
 <a href="/tag/linux.html">linux</a><a href="/tag/unix.html">unix</a><a href="/tag/security.html">security</a>        </div>
     </div>

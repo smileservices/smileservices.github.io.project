@@ -127,7 +127,7 @@
 <ul>
 <li>Need to use the post_delete signal to clear the files and post_save to create the thumbnails:</li>
 </ul>
-<div class="highlight"><pre><span></span><span class="c1"># someapp/models.py</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># someapp/models.py</span>
 <span class="kn">from</span> <span class="nn">django.db</span> <span class="kn">import</span> <span class="n">models</span>
 <span class="kn">from</span> <span class="nn">django.dispatch</span> <span class="kn">import</span> <span class="n">receiver</span>
 
@@ -138,39 +138,35 @@
 
 <span class="nd">@receiver</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">post_delete</span><span class="p">,</span> <span class="n">sender</span><span class="o">=</span><span class="n">ExampleImageModel</span><span class="p">)</span>
 <span class="k">def</span> <span class="nf">delete_ExampleImageModel_images</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Deletes ExampleImageModel image renditions on post_delete.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="c1"># Deletes Image Renditions</span>
     <span class="n">instance</span><span class="o">.</span><span class="n">image</span><span class="o">.</span><span class="n">delete_all_created_images</span><span class="p">()</span>
     <span class="c1"># Deletes Original Image</span>
     <span class="n">instance</span><span class="o">.</span><span class="n">image</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">save</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</pre></div>
-
+</code></pre></div>
 
 <h3>Install</h3>
 <p>Add with pip</p>
-<div class="highlight"><pre><span></span>pip install django-versatileimagefield
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>django-versatileimagefield
+</code></pre></div>
 
 <p>In settings.py</p>
-<div class="highlight"><pre><span></span><span class="n">INSTALLED_APPS</span> <span class="o">=</span> <span class="p">(</span>
+<div class="highlight"><pre><span></span><code><span class="n">INSTALLED_APPS</span> <span class="o">=</span> <span class="p">(</span>
     <span class="c1"># All your other apps here</span>
     <span class="s1">&#39;versatileimagefield&#39;</span><span class="p">,</span>
 <span class="p">)</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>Use in models:</p>
-<div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">versatileimagefield.fields</span> <span class="kn">import</span> <span class="n">PPOIField</span><span class="p">,</span> <span class="n">VersatileImageField</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span> <span class="nn">versatileimagefield.fields</span> <span class="kn">import</span> <span class="n">PPOIField</span><span class="p">,</span> <span class="n">VersatileImageField</span>
 
 <span class="k">class</span> <span class="nc">SomeModel</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
     <span class="n">image</span> <span class="o">=</span> <span class="n">VersatileImageField</span><span class="p">(</span>
         <span class="n">upload_to</span><span class="o">=</span><span class="s2">&quot;images&quot;</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>Display in template <code>&lt;img src="{{ result.image.image_file.thumbnail.350x350 }}"&gt;</code></p>
 <h3>Example model with image field from URL (for scraped content):</h3>
@@ -179,7 +175,7 @@
 <li>The model has an image_url field linking to an external image file</li>
 <li>Upon saving the model we get the image from the url and save it to the image_file field</li>
 </ol>
-<div class="highlight"><pre><span></span><span class="c1"># models.py</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># models.py</span>
 <span class="k">class</span> <span class="nc">StudyResourceImage</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
     <span class="n">study_resource</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span><span class="n">StudyResource</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">CASCADE</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">&#39;images&#39;</span><span class="p">)</span>
     <span class="n">image_file</span> <span class="o">=</span> <span class="n">VersatileImageField</span><span class="p">(</span><span class="n">upload_to</span><span class="o">=</span><span class="s1">&#39;tutorials&#39;</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -194,8 +190,7 @@
             <span class="n">img_temp</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span><span class="n">t</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="nb">super</span><span class="p">(</span><span class="n">StudyResourceImage</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-</pre></div>
-
+</code></pre></div>
 
 <h3>Example implementation of VersatileImageField for production</h3>
 <ul>
@@ -203,7 +198,7 @@
 <li>Create thumbs each time we save/update the image</li>
 <li>Use VERSATILEIMAGEFIELD_RENDITION_KEY_SETS for specifying how we create the thumbnails</li>
 </ul>
-<div class="highlight"><pre><span></span><span class="c1"># settings.py</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># settings.py</span>
 
 <span class="n">VERSATILEIMAGEFIELD_RENDITION_KEY_SETS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;image&#39;</span><span class="p">:</span> <span class="p">[</span>
@@ -215,16 +210,14 @@
 
 <span class="n">MEDIA_ROOT</span> <span class="o">=</span> <span class="n">env</span><span class="p">(</span><span class="s1">&#39;MEDIA_ROOT&#39;</span><span class="p">)</span>
 <span class="n">MEDIA_URL</span> <span class="o">=</span> <span class="n">env</span><span class="p">(</span><span class="s1">&#39;MEDIA_URL&#39;</span><span class="p">)</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>Inside the .env file:</p>
-<div class="highlight"><pre><span></span><span class="err">MEDIA_ROOT=/home/user/MEDIA</span>
-<span class="err">MEDIA_URL=/media/</span>
-</pre></div>
+<div class="highlight"><pre><span></span><code>MEDIA_ROOT=/home/user/MEDIA
+MEDIA_URL=/media/
+</code></pre></div>
 
-
-<div class="highlight"><pre><span></span><span class="c1"># models.py</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># models.py</span>
 
 <span class="kn">from</span> <span class="nn">versatileimagefield.fields</span> <span class="kn">import</span> <span class="n">VersatileImageField</span>
 <span class="kn">from</span> <span class="nn">versatileimagefield.image_warmer</span> <span class="kn">import</span> <span class="n">VersatileImageFieldWarmer</span>
@@ -236,7 +229,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">sizes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="sd">&#39;&#39;&#39;</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
 <span class="sd">        to get access to image size key sets by dictionary</span>
 <span class="sd">        this returns {</span>
 <span class="sd">            small: url_to_small_thumb,</span>
@@ -252,7 +245,7 @@
 
 <span class="nd">@receiver</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">post_delete</span><span class="p">,</span> <span class="n">sender</span><span class="o">=</span><span class="n">ImageModel</span><span class="p">)</span>
 <span class="k">def</span> <span class="nf">delete_images</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Deletes Image image renditions on post_delete.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">instance</span><span class="o">.</span><span class="n">image_file</span><span class="o">.</span><span class="n">delete_all_created_images</span><span class="p">()</span>
@@ -261,7 +254,7 @@
 
 <span class="nd">@receiver</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">post_save</span><span class="p">,</span> <span class="n">sender</span><span class="o">=</span><span class="n">ImageModel</span><span class="p">)</span>
 <span class="k">def</span> <span class="nf">warm_images</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Ensures Person head shots are created post-save&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Ensures Person head shots are created post-save&quot;&quot;&quot;</span>
     <span class="n">sr_images_warmer</span> <span class="o">=</span> <span class="n">VersatileImageFieldWarmer</span><span class="p">(</span>
         <span class="n">instance_or_queryset</span><span class="o">=</span><span class="n">instance</span><span class="p">,</span>
         <span class="n">rendition_key_set</span><span class="o">=</span><span class="s1">&#39;image&#39;</span><span class="p">,</span> <span class="c1"># name of keyset key</span>
@@ -269,11 +262,10 @@
     <span class="p">)</span>
     <span class="c1"># this should be logged somewhere to catch potential errors</span>
     <span class="n">num_created</span><span class="p">,</span> <span class="n">failed_to_create</span> <span class="o">=</span> <span class="n">sr_images_warmer</span><span class="o">.</span><span class="n">warm</span><span class="p">()</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>If we'are using django-rest and serving serialized instances we need to make a serializer:</p>
-<div class="highlight"><pre><span></span><span class="c1"># serializers.py</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># serializers.py</span>
 <span class="kn">from</span> <span class="nn">rest_framework</span> <span class="kn">import</span> <span class="n">serializers</span>
 <span class="kn">from</span> <span class="nn">versatileimagefield.serializers</span> <span class="kn">import</span> <span class="n">VersatileImageFieldSerializer</span>
 
@@ -285,25 +277,23 @@
     <span class="k">class</span> <span class="nc">Meta</span><span class="p">:</span>
         <span class="n">model</span> <span class="o">=</span> <span class="n">ImageModel</span>
         <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;pk&#39;</span><span class="p">,</span> <span class="s1">&#39;image_file&#39;</span><span class="p">]</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>This is how we access the images sets in template: 
 <code>&lt;img class="primary-image" src="{{ image_model_instance.sizes.medium }}" alt=""&gt;</code></p>
 <h1>Serving media files with NGINX</h1>
 <p>To serve the static files in production we have to point to the absolute path of Media folder. 
 Inside the nginx configuration file /etc/nginx/sites-available/<filename></p>
-<div class="highlight"><pre><span></span>    location /media/ <span class="o">{</span>                                                                           
-        <span class="nb">alias</span> /home/user/MEDIA/<span class="p">;</span>                                
-    <span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code><span class="w">    </span>location<span class="w"> </span>/media/<span class="w"> </span><span class="o">{</span><span class="w">                                                                           </span>
+<span class="w">        </span><span class="nb">alias</span><span class="w"> </span>/home/user/MEDIA/<span class="p">;</span><span class="w">                                </span>
+<span class="w">    </span><span class="o">}</span>
+</code></pre></div>
 
 <p>Next, test the config file and restart the services</p>
-<div class="highlight"><pre><span></span>nginx -t
-systemctl restart nginx.service
-systemctl restart &lt;app gunicorn instance&gt;
-</pre></div>
+<div class="highlight"><pre><span></span><code>nginx<span class="w"> </span>-t
+systemctl<span class="w"> </span>restart<span class="w"> </span>nginx.service
+systemctl<span class="w"> </span>restart<span class="w"> </span>&lt;app<span class="w"> </span>gunicorn<span class="w"> </span>instance&gt;
+</code></pre></div>
         <div class="tags">
 <a href="/tag/django.html">django</a><a href="/tag/images.html">images</a><a href="/tag/production-ready.html">production-ready</a><a href="/tag/versatileimagefield.html">versatileimagefield</a><a href="/tag/thumbnails.html">thumbnails</a>        </div>
     </div>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <title>Why Europe needs its own identity provider</title>
+
+    <link type="text/css" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Mono:300,400,500,700">
+    <link href="/theme/css/main.css" rel="stylesheet">
+    <link href="/theme/icons/style.css" rel="stylesheet">
+<link href="/theme/css/code_blocks/darkly.css" rel="stylesheet">
+
+
+
+
+
+<meta name="description" content="Most European products authenticate users through US-controlled identity providers. Legal exposure, data concentration, and the arrival...">
+
+<meta name="author" content="vladimir gorea">
+
+<meta name="tags" content="europe">
+<meta name="tags" content="digital-sovereignty">
+<meta name="tags" content="gdpr">
+<meta name="tags" content="eidas">
+<meta name="tags" content="eudi-wallet">
+<meta name="tags" content="identity">
+<meta name="tags" content="privacy">
+
+    <meta property="og:locale" content="">
+    <meta property="og:site_name" content="smile services">
+
+<meta property="og:type" content="article">
+<meta property="article:author" content="/author/vladimir-gorea.html">
+<meta property="og:url" content="/blog/2026-11-27-why-europe-needs-its-own-identity-provider.html">
+<meta property="og:title" content="Why Europe needs its own identity provider">
+<meta property="article:published_time" content="2026-11-27 11:00:00+01:00">
+<meta property="og:description" content="Most European products authenticate users through US-controlled identity providers. Legal exposure, data concentration, and the arrival...">
+
+<meta property="og:image" content="/theme/images/post-bg.jpg">
+    <link rel="icon" type="image/png" href="/theme/images/logo.svg">
+</head>
+
+<body>
+<nav>
+    <div class="left-side">
+        <a class="logo" href="/">
+            <img src="/theme/images/logo.svg" alt="">
+            SmileServices.dev
+        </a>
+    </div>
+    <div class="right-side">
+        <div class="menu-container" id="navbar-menu">
+            <ul class="nav-menu mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/trustnet.html">Showcases</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/#process">Work Process</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/blog">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link cta-button" onclick="openModal('modal-contact')">Contact</a>
+                </li>
+            </ul>
+        </div>
+        <div class="toggle-nav-menu" onclick="document.getElementById('navbar-menu').classList.toggle('open')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="12" viewBox="0 0 20 12" fill="none">
+                <path d="M0 0.137695H20V2.1377H0V0.137695Z" fill="black"/>
+                <path d="M4 5H20V7H4V5Z" fill="black"/>
+                <path d="M20 9.8623H8V11.8623H20V9.8623Z" fill="black"/>
+            </svg>
+        </div>
+    </div>
+</nav><header class="blog">
+    <div class="left-side">
+        <h1>Blog</h1>
+    </div>
+    <div class="right-side">
+        <div class="subtext">
+            <h3>Cost effective solutions</h3>
+            <h3>Productive meetings with fast deliveries</h3>
+            <h3>24/7 support with sameday response</h3>
+        </div>
+    </div>
+</header>
+<!-- Post Content -->
+<section class="article">
+    <div class="wrapper-article">
+        <div class="header">
+            <h2>Why Europe needs its own identity provider</h2>
+            <div class="subheading">
+                
+            </div>
+            <div class="smalltext">
+            <span class="meta">Posted by
+                <a href="/author/vladimir-gorea.html">vladimir gorea</a>
+             on Fr 27 November 2026</span>
+<span class="meta">Updated on Fr 27 November 2026</span>            </div>
+        </div>
+        <h3>Intro</h3>
+<p>Ask a European team how users sign in and the answer is usually the same:
+"Sign in with Google" or "Sign in with Apple". It works, it is familiar, and it
+is free at the point of use. It also means that a core piece of your product's
+identity layer - the login - is operated by a company outside the EU, under a
+legal regime you do not control.</p>
+<p>That is not a theoretical concern. It is a product, legal, and resilience
+question that more teams are being asked about by their customers, their
+investors, and their regulators.</p>
+<h3>The legal exposure is real</h3>
+<p>Since <em>Schrems II</em>, transferring personal data to the US requires more than a
+contract; it requires an assessment of US surveillance law and, where needed,
+supplementary measures. The EU-US Data Privacy Framework improved the situation
+for certified importers, but it is still being challenged and does not remove
+the underlying issue: an EU user's identity data can end up governed by
+non-EU law.</p>
+<p>If your login is a US IdP, you are likely exporting at least identifiers,
+emails, and login metadata. For a public sector body, a health provider, or a
+bank, that is a conversation with the DPO you do not want to have every quarter.</p>
+<h3>Concentration is a single point of failure</h3>
+<p>When most of a continent authenticates through a handful of providers, an
+outage, an account suspension, or a policy change becomes an incident for
+thousands of unrelated businesses at once. A European identity layer is a
+resilience measure as much as a legal one.</p>
+<p>There is also the quiet problem of <strong>correlation</strong>. A single provider sees which
+services each user signs in to. Pairwise pseudonymous identifiers - where each
+service receives a different, stable subject for the same person - break that
+linkage. Most consumer IdPs do not offer it by default.</p>
+<h3>GDPR is not just about where data sits</h3>
+<p>GDPR asks for data minimization, purpose limitation, and a lawful basis for
+processing. Identity data - names, birth dates, addresses, phone numbers - is
+exactly the kind of data that accumulates "just in case". A European IdP can be
+built around a different default: store the minimum, prove consent, and disclose
+verified facts rather than raw values.</p>
+<p>That is the difference between "we comply because we deleted the data eventually"
+and "we cannot leak what we never stored".</p>
+<h3>eIDAS 2.0 and the EU Digital Identity Wallet</h3>
+<p>The regulatory direction is clear. eIDAS 2.0 entered into force in 2024 and
+introduces the <strong>EU Digital Identity Wallet</strong>: a citizen-held identity wallet
+that member states are required to make available, with a common framework for
+selective disclosure of attributes. Users will be able to prove "over 18" or
+"resident in the EU" without handing over a birth date or an address.</p>
+<p>For product teams the message is: <strong>selective disclosure is coming as a
+standard</strong>, and identity providers that only know how to return a full profile
+will look dated. Designing for verified claims and pairwise subjects now means
+you are ready when wallets become the norm.</p>
+<h3>What a European IdP should offer</h3>
+<ol>
+<li><strong>EU hosting and data residency</strong>, with a clear sub-processor list.</li>
+<li><strong>Standard OpenID Connect</strong>, so you are not locked into an SDK.</li>
+<li><strong>Pairwise pseudonymous subjects</strong>, so services cannot trivially correlate
+   users across one another.</li>
+<li><strong>Verified claims</strong> (<code>verified_over_18</code>, <code>verified_address</code>, ...) returned as
+   minimal assertions instead of raw personal data.</li>
+<li><strong>Consent and audit by design</strong> - a record you can hand to a DPO.</li>
+<li><strong>Open-source or inspectable components</strong> where it matters for trust.</li>
+</ol>
+<h3>Where TrustNet fits</h3>
+<p>TrustNet is a practical example of this model: a standard OIDC provider hosted
+in Europe that separates authentication from identity data. Services store a
+pairwise subject and their own business data; when a rule needs a verified fact,
+TrustNet brokers the claim and returns a boolean, with a tamper-evident consent
+trail. It is not the only answer, but it is a concrete one.</p>
+<p>You can read more on the <a href="/trustnet.html">TrustNet showcase page</a>.</p>
+<p>Europe does not need to reinvent OAuth or OIDC - both are open standards. It
+needs providers that implement them under European law, with European defaults
+for data minimization and correlation resistance. That is a solvable problem,
+and it is worth solving before the wallet deadline makes it urgent.</p>
+        <div class="tags">
+<a href="/tag/europe.html">europe</a><a href="/tag/digital-sovereignty.html">digital-sovereignty</a><a href="/tag/gdpr.html">gdpr</a><a href="/tag/eidas.html">eidas</a><a href="/tag/eudi-wallet.html">eudi-wallet</a><a href="/tag/identity.html">identity</a><a href="/tag/privacy.html">privacy</a>        </div>
+    </div>
+</section>
+
+<section class="cta cta-noodles">
+    <div id="cta">
+        <section class="bg bg-cta">
+            <div class="wrapper-cta">
+                <div class="header header-cta">
+                    <a class="logo" href="/">
+                        <img src="/theme/images/logo_cta.png" alt="">
+                    </a>
+                    <h2>What’s your Project About?</h2>
+                    <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+
+<a onclick="openModal('modal-project')" class="cta-button">Tell Us About Your Project</a>                </div>
+                <div class="project">
+                    <div class="image">
+                        <a>
+                            <img src="/theme/images/abstract_cta.png" alt="">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
+<footer>
+    <div class="left-side">
+        <a class="logo" href="/">
+            <img src="/theme/images/logo.svg" alt="">
+            SmileServices.dev
+        </a>
+        <div class="small">© 2020, smileservices.dev All Rights Reserved.</div>
+    </div>
+    <div class="right-side">
+        <a href="/#showcases">Showcases</a>
+        <a href="/#process">Work Process</a>
+        <a href="/blog">Blog</a>
+        <a onclick="openModal('modal-contact')">Contact</a>
+    </div>
+</footer><div class="modal-container" onclick="closeModal()">
+<div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close icon-close" onclick="closeModal()"></span>
+<div class="content" id="modal-project">
+    <div class="header">
+        <h3>What's Your Project Like?</h3>
+        <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+    </div>
+
+    <form action="https://formspree.io/mnqgorpj" method="POST">
+        <input type="email" name="_replyto" required placeholder="your email"/>
+        <textarea name="message" cols="30" rows="7" placeholder="your message" required></textarea>
+        <button>Send</button>
+    </form>
+</div>
+</div>
+</div><div class="modal-container" onclick="closeModal()">
+<div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close icon-close" onclick="closeModal()"></span>
+<div class="content" id="modal-contact">
+    <div class="header">
+        <h3>We'll Respond ASAP</h3>
+        <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+    </div>
+
+    <form action="https://formspree.io/mnqgorpj" method="POST">
+        <input type="email" name="_replyto" required placeholder="your email"/>
+        <textarea name="message" cols="30" rows="4" placeholder="your message" required></textarea>
+        <button>Send</button>
+    </form>
+
+    <div class="company-info">
+        <div class="header">
+            <h4>SC Smile Services SRL</h4>
+            <p>Registered in EU, Romania</p>
+            <p>Bucharest, Aleea Zorelelor no 6</p>
+        </div>
+        <div class="subheading">
+            <p>Operating since December 2009</p>
+            <p>VAT - VIES RO26286942</p>
+        </div>
+    </div>
+</div>
+</div>
+</div><script>
+    function openModal(id) {
+        document.getElementsByTagName('body')[0].classList.add('has-modal');
+        document.getElementById(id).parentNode.parentNode.classList.add('open');
+    }
+    function closeModal() {
+        document.getElementsByTagName('body')[0].classList.remove('has-modal');
+        Array.from(document.getElementsByClassName('modal-container open'))
+            .map(modal=>modal.classList.remove('open'));
+    }
+</script>
+</body>
+
+</html>

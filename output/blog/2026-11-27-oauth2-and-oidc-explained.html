@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <title>OAuth 2.0 and OpenID Connect, explained</title>
+
+    <link type="text/css" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Mono:300,400,500,700">
+    <link href="/theme/css/main.css" rel="stylesheet">
+    <link href="/theme/icons/style.css" rel="stylesheet">
+<link href="/theme/css/code_blocks/darkly.css" rel="stylesheet">
+
+
+
+
+
+<meta name="description" content="OAuth 2.0 delegates access, OpenID Connect adds authentication on top. A practical tour of the authorization-code flow, the tokens...">
+
+<meta name="author" content="vladimir gorea">
+
+<meta name="tags" content="oauth2">
+<meta name="tags" content="oidc">
+<meta name="tags" content="openid-connect">
+<meta name="tags" content="authentication">
+<meta name="tags" content="authorization">
+<meta name="tags" content="security">
+
+    <meta property="og:locale" content="">
+    <meta property="og:site_name" content="smile services">
+
+<meta property="og:type" content="article">
+<meta property="article:author" content="/author/vladimir-gorea.html">
+<meta property="og:url" content="/blog/2026-11-27-oauth2-and-oidc-explained.html">
+<meta property="og:title" content="OAuth 2.0 and OpenID Connect, explained">
+<meta property="article:published_time" content="2026-11-27 10:00:00+01:00">
+<meta property="og:description" content="OAuth 2.0 delegates access, OpenID Connect adds authentication on top. A practical tour of the authorization-code flow, the tokens...">
+
+<meta property="og:image" content="/theme/images/post-bg.jpg">
+    <link rel="icon" type="image/png" href="/theme/images/logo.svg">
+</head>
+
+<body>
+<nav>
+    <div class="left-side">
+        <a class="logo" href="/">
+            <img src="/theme/images/logo.svg" alt="">
+            SmileServices.dev
+        </a>
+    </div>
+    <div class="right-side">
+        <div class="menu-container" id="navbar-menu">
+            <ul class="nav-menu mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/trustnet.html">Showcases</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/#process">Work Process</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/blog">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link cta-button" onclick="openModal('modal-contact')">Contact</a>
+                </li>
+            </ul>
+        </div>
+        <div class="toggle-nav-menu" onclick="document.getElementById('navbar-menu').classList.toggle('open')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="12" viewBox="0 0 20 12" fill="none">
+                <path d="M0 0.137695H20V2.1377H0V0.137695Z" fill="black"/>
+                <path d="M4 5H20V7H4V5Z" fill="black"/>
+                <path d="M20 9.8623H8V11.8623H20V9.8623Z" fill="black"/>
+            </svg>
+        </div>
+    </div>
+</nav><header class="blog">
+    <div class="left-side">
+        <h1>Blog</h1>
+    </div>
+    <div class="right-side">
+        <div class="subtext">
+            <h3>Cost effective solutions</h3>
+            <h3>Productive meetings with fast deliveries</h3>
+            <h3>24/7 support with sameday response</h3>
+        </div>
+    </div>
+</header>
+<!-- Post Content -->
+<section class="article">
+    <div class="wrapper-article">
+        <div class="header">
+            <h2>OAuth 2.0 and OpenID Connect, explained</h2>
+            <div class="subheading">
+                
+            </div>
+            <div class="smalltext">
+            <span class="meta">Posted by
+                <a href="/author/vladimir-gorea.html">vladimir gorea</a>
+             on Fr 27 November 2026</span>
+<span class="meta">Updated on Fr 27 November 2026</span>            </div>
+        </div>
+        <h3>Intro</h3>
+<p>OAuth 2.0 and OpenID Connect (OIDC) are two different things that are constantly
+mentioned in the same sentence. OAuth 2.0 is about <strong>delegated authorization</strong>:
+letting an application act on a resource on behalf of a user without ever seeing
+the user's password. OIDC is about <strong>authentication</strong>: proving who the user is,
+via a standard layer on top of OAuth 2.0.</p>
+<p>Confusing the two is the source of a surprising number of security bugs. This
+post walks through the pieces, the main flow, and the pitfalls worth knowing.</p>
+<h3>OAuth 2.0: delegation, not login</h3>
+<p>Before OAuth, a third-party app that wanted to read your calendar had to ask for
+your password. OAuth replaced that with a consent screen and a scoped,
+revocable token. The core roles are:</p>
+<ol>
+<li><strong>Resource owner</strong> - the user.</li>
+<li><strong>Client</strong> - the application requesting access.</li>
+<li><strong>Authorization server</strong> - issues tokens after the user consents.</li>
+<li><strong>Resource server</strong> - accepts the token and serves the protected resource.</li>
+</ol>
+<p>The client gets an <strong>access token</strong>, which it presents to the resource server.
+Access tokens are usually short-lived and scoped. A <strong>refresh token</strong> lets the
+client obtain new access tokens without involving the user again.</p>
+<p>OAuth deliberately says nothing about <em>who</em> the user is. It only says <em>what the
+client is allowed to do</em>. If you use it for login, you are improvising.</p>
+<h3>OpenID Connect: authentication on top</h3>
+<p>OIDC is a thin, standardized profile on top of OAuth 2.0. It adds:</p>
+<ul>
+<li>An <strong>ID token</strong> - a signed JWT with claims about the authentication event and
+  the subject (<code>sub</code>, <code>iss</code>, <code>aud</code>, <code>exp</code>, <code>iat</code>).</li>
+<li>A <strong>UserInfo endpoint</strong> for additional claims, when the client needs them.</li>
+<li><strong>Discovery</strong> via <code>/.well-known/openid-configuration</code>, so clients can configure
+  themselves from a single URL.</li>
+<li>Standard scopes like <code>openid</code>, <code>profile</code>, and <code>email</code>.</li>
+</ul>
+<p>The critical rule: the ID token is for the <strong>client</strong>, the access token is for
+the <strong>resource server</strong>. They are not interchangeable.</p>
+<h3>The authorization-code flow with PKCE</h3>
+<p>The authorization-code flow is the default for web, mobile, and single-page
+applications. In short:</p>
+<ol>
+<li>The client redirects the user to the authorization endpoint with a
+   <code>client_id</code>, <code>redirect_uri</code>, <code>scope</code>, <code>state</code>, and a PKCE <code>code_challenge</code>.</li>
+<li>The user authenticates and consents.</li>
+<li>The authorization server redirects back with a short-lived <code>code</code> and the
+   original <code>state</code>.</li>
+<li>The client exchanges the <code>code</code> (plus the PKCE <code>code_verifier</code>) at the token
+   endpoint for an access token and an ID token.</li>
+<li>The client validates the ID token and, optionally, calls UserInfo.</li>
+</ol>
+<p>PKCE (Proof Key for Code Exchange) binds the code to the client that requested
+it, which closes the interception hole that made the implicit flow dangerous.
+For public clients - anything that cannot keep a secret, like a browser app or a
+mobile app - PKCE is mandatory.</p>
+<h3>Tokens, briefly</h3>
+<ul>
+<li><strong>Access token</strong> - bearer credential for the resource server. Keep it short
+  lived and scoped; prefer opaque tokens or a JWT with a short <code>exp</code>.</li>
+<li><strong>Refresh token</strong> - used only against the token endpoint. Rotate it, bind it
+  to the client, and revoke it on logout.</li>
+<li><strong>ID token</strong> - signed assertion about the user's authentication. Verify the
+  signature, <code>iss</code>, <code>aud</code>, <code>exp</code>, and <code>nonce</code> before trusting a single claim.</li>
+</ul>
+<h3>Common pitfalls</h3>
+<ol>
+<li><strong>Using OAuth for login without OIDC.</strong> You end up inventing a userinfo
+   call and a session model. Use OIDC.</li>
+<li><strong>The implicit flow.</strong> Tokens in fragment URLs leak through history, logs,
+   and referrers. Use authorization code + PKCE.</li>
+<li><strong>Skipping <code>state</code>.</strong> Without it, the callback is open to CSRF. With OIDC,
+   also validate <code>nonce</code> to prevent token replay.</li>
+<li><strong>Storing tokens in <code>localStorage</code>.</strong> Any XSS reads them. Prefer
+   <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code> cookies with a backend-for-frontend, or
+   in-memory tokens with silent refresh.</li>
+<li><strong>Broad scopes.</strong> Request the minimum. A token that can read everything is a
+   token that will eventually be abused.</li>
+<li><strong>Trusting the ID token on the resource server.</strong> The resource server should
+   validate access tokens; the ID token is for the client's session.</li>
+</ol>
+<h3>When to use which</h3>
+<ul>
+<li>Building a login for your app? Use <strong>OIDC</strong> on top of OAuth 2.0.</li>
+<li>Letting a third party call your API on a user's behalf? Use <strong>OAuth 2.0</strong>
+  with scoped access tokens (and consider client credentials for machine-to-
+  machine cases).</li>
+<li>Need both? OIDC gives you authentication and can still issue access tokens
+  for your APIs in the same exchange.</li>
+</ul>
+<p>The takeaway is simple: OAuth grants access, OIDC establishes identity. Keep
+them separate in your head and in your code, and most of the classic mistakes
+disappear.</p>
+        <div class="tags">
+<a href="/tag/oauth2.html">oauth2</a><a href="/tag/oidc.html">oidc</a><a href="/tag/openid-connect.html">openid-connect</a><a href="/tag/authentication.html">authentication</a><a href="/tag/authorization.html">authorization</a><a href="/tag/security.html">security</a>        </div>
+    </div>
+</section>
+
+<section class="cta cta-noodles">
+    <div id="cta">
+        <section class="bg bg-cta">
+            <div class="wrapper-cta">
+                <div class="header header-cta">
+                    <a class="logo" href="/">
+                        <img src="/theme/images/logo_cta.png" alt="">
+                    </a>
+                    <h2>What’s your Project About?</h2>
+                    <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+
+<a onclick="openModal('modal-project')" class="cta-button">Tell Us About Your Project</a>                </div>
+                <div class="project">
+                    <div class="image">
+                        <a>
+                            <img src="/theme/images/abstract_cta.png" alt="">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
+<footer>
+    <div class="left-side">
+        <a class="logo" href="/">
+            <img src="/theme/images/logo.svg" alt="">
+            SmileServices.dev
+        </a>
+        <div class="small">© 2020, smileservices.dev All Rights Reserved.</div>
+    </div>
+    <div class="right-side">
+        <a href="/#showcases">Showcases</a>
+        <a href="/#process">Work Process</a>
+        <a href="/blog">Blog</a>
+        <a onclick="openModal('modal-contact')">Contact</a>
+    </div>
+</footer><div class="modal-container" onclick="closeModal()">
+<div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close icon-close" onclick="closeModal()"></span>
+<div class="content" id="modal-project">
+    <div class="header">
+        <h3>What's Your Project Like?</h3>
+        <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+    </div>
+
+    <form action="https://formspree.io/mnqgorpj" method="POST">
+        <input type="email" name="_replyto" required placeholder="your email"/>
+        <textarea name="message" cols="30" rows="7" placeholder="your message" required></textarea>
+        <button>Send</button>
+    </form>
+</div>
+</div>
+</div><div class="modal-container" onclick="closeModal()">
+<div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close icon-close" onclick="closeModal()"></span>
+<div class="content" id="modal-contact">
+    <div class="header">
+        <h3>We'll Respond ASAP</h3>
+        <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+    </div>
+
+    <form action="https://formspree.io/mnqgorpj" method="POST">
+        <input type="email" name="_replyto" required placeholder="your email"/>
+        <textarea name="message" cols="30" rows="4" placeholder="your message" required></textarea>
+        <button>Send</button>
+    </form>
+
+    <div class="company-info">
+        <div class="header">
+            <h4>SC Smile Services SRL</h4>
+            <p>Registered in EU, Romania</p>
+            <p>Bucharest, Aleea Zorelelor no 6</p>
+        </div>
+        <div class="subheading">
+            <p>Operating since December 2009</p>
+            <p>VAT - VIES RO26286942</p>
+        </div>
+    </div>
+</div>
+</div>
+</div><script>
+    function openModal(id) {
+        document.getElementsByTagName('body')[0].classList.add('has-modal');
+        document.getElementById(id).parentNode.parentNode.classList.add('open');
+    }
+    function closeModal() {
+        document.getElementsByTagName('body')[0].classList.remove('has-modal');
+        Array.from(document.getElementsByClassName('modal-container open'))
+            .map(modal=>modal.classList.remove('open'));
+    }
+</script>
+</body>
+
+</html>

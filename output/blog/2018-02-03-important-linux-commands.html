@@ -104,9 +104,8 @@
 <h3>Permissions</h3>
 <p>These are the "rights" that an user has on certain files or folders. They are read,write and execute. To folders, execute means opening it. Only the file owner and root can modify the permissions.
 HOWEVER - a file can be replaced by its copy and thus gain access to setting permissions on it</p>
-<div class="highlight"><pre><span></span>chmod <span class="m">777</span> -R <span class="o">{</span>folder<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>chmod<span class="w"> </span><span class="m">777</span><span class="w"> </span>-R<span class="w"> </span><span class="o">{</span>folder<span class="o">}</span>
+</code></pre></div>
 
 <p><strong>What is the sudo command?</strong></p>
 <p>The root user is enabled to do anything on the system. This makes it very powerful to use everytime, so instead we use users with limited permissions. For a regular user to access the restricted permissions it must use "sudo" in front of the command. It will prompt for the user password afterwards.</p>
@@ -115,28 +114,25 @@ HOWEVER - a file can be replaced by its copy and thus gain access to setting per
 <p><strong>What are users</strong></p>
 <p>Linux is a multiuser operating system. There are human users - that log into the system - and system users - used for non-interactive actions. Linux treats them the same, only the ID range of them is different. Users can be in multiple groups at once. The information about users is stored in /etc/passwd file</p>
 <p>Read about linux users on  <a href="https://linuxacademy.com/howtoguides/posts/show/topic/12659-understanding-linux-users-and-groups">linuxacademy</a></p>
-<div class="highlight"><pre><span></span>root@ubuntu:~$ head -1 /etc/passwd
+<div class="highlight"><pre><span></span><code>root@ubuntu:~$<span class="w"> </span>head<span class="w"> </span>-1<span class="w"> </span>/etc/passwd
 root:x:0:0:root:/root:/bin/bash
-</pre></div>
-
+</code></pre></div>
 
 <p>get current user with "whoami"
 change user with "su"</p>
 <h3>Scripting</h3>
 <p>make script to run as anoher user</p>
-<div class="highlight"><pre><span></span>su - <span class="o">{</span>username<span class="o">}</span> <span class="s">&lt;&lt;-&#39;EOF&#39;</span>
+<div class="highlight"><pre><span></span><code>su<span class="w"> </span>-<span class="w"> </span><span class="o">{</span>username<span class="o">}</span><span class="w"> </span><span class="s">&lt;&lt;-&#39;EOF&#39;</span>
 <span class="s">    {command 1}</span>
 <span class="s">    {command 2}</span>
 <span class="s">EOF</span>
 <span class="c1"># the lines after the EOF will be executed again as the initial user</span>
-</pre></div>
-
+</code></pre></div>
 
 <p><strong>Adding users</strong></p>
 <p>If an user is created without setting a primary group, then a group with its name is created and assigned to it</p>
-<div class="highlight"><pre><span></span>adduser --home <span class="o">{</span>home address<span class="o">}</span> -c <span class="o">{</span>comment<span class="o">}</span> <span class="o">{</span>user name<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>adduser<span class="w"> </span>--home<span class="w"> </span><span class="o">{</span>home<span class="w"> </span>address<span class="o">}</span><span class="w"> </span>-c<span class="w"> </span><span class="o">{</span>comment<span class="o">}</span><span class="w"> </span><span class="o">{</span>user<span class="w"> </span>name<span class="o">}</span>
+</code></pre></div>
 
 <p>or single command <code>useradd -d {home dir path} -p {encrypted} -m {username}</code></p>
 <p>Read resource about adding users <a href="https://www.computerhope.com/unix/useradd.htm">here</a></p>
@@ -152,142 +148,128 @@ change user with "su"</p>
 <p><code>u</code> Specifies the user ID to be used with this account. Without -u flag, the first available user ID will be assigned. -u 1005</p>
 <p><strong>Get info of user</strong>
 Read /etc/passwd and /etc/group</p>
-<div class="highlight"><pre><span></span>id <span class="o">{</span>user<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>id<span class="w"> </span><span class="o">{</span>user<span class="o">}</span>
+</code></pre></div>
 
 <p><strong>Modifying users</strong></p>
 <p>Set password</p>
-<div class="highlight"><pre><span></span>sudo passwd <span class="o">{</span>user<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>passwd<span class="w"> </span><span class="o">{</span>user<span class="o">}</span>
+</code></pre></div>
 
 <p>Change the home directory (d flag) and copy the old content (m flag)</p>
-<div class="highlight"><pre><span></span>sudo usermod -m -d <span class="o">{</span>new home dir<span class="o">}</span> <span class="o">{</span>user<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>usermod<span class="w"> </span>-m<span class="w"> </span>-d<span class="w"> </span><span class="o">{</span>new<span class="w"> </span>home<span class="w"> </span>dir<span class="o">}</span><span class="w"> </span><span class="o">{</span>user<span class="o">}</span>
+</code></pre></div>
 
 <p>Change user's group</p>
 <p>Change the main group</p>
-<div class="highlight"><pre><span></span>sudo usermod -g <span class="o">{</span>new group<span class="o">}</span> <span class="o">{</span>user<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>usermod<span class="w"> </span>-g<span class="w"> </span><span class="o">{</span>new<span class="w"> </span>group<span class="o">}</span><span class="w"> </span><span class="o">{</span>user<span class="o">}</span>
+</code></pre></div>
 
 <p>Add additional groups</p>
-<div class="highlight"><pre><span></span>sudo usermod -aG <span class="o">{</span>group<span class="o">}</span> <span class="o">{</span>user<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span><span class="o">{</span>group<span class="o">}</span><span class="w"> </span><span class="o">{</span>user<span class="o">}</span>
+</code></pre></div>
 
 <p>Replace all additional groups</p>
-<div class="highlight"><pre><span></span>sudo usermod -G <span class="o">{</span>group<span class="o">}</span> <span class="o">{</span>user<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>usermod<span class="w"> </span>-G<span class="w"> </span><span class="o">{</span>group<span class="o">}</span><span class="w"> </span><span class="o">{</span>user<span class="o">}</span>
+</code></pre></div>
 
 <p>Remove user from group</p>
-<div class="highlight"><pre><span></span>sudo deluser <span class="o">{</span>user<span class="o">}</span> <span class="o">{</span>group<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>deluser<span class="w"> </span><span class="o">{</span>user<span class="o">}</span><span class="w"> </span><span class="o">{</span>group<span class="o">}</span>
+</code></pre></div>
 
 <p><strong>Delete user</strong>
 This not only deletes the user but also removes all the files that belong to the user including those that are outside the home directory.</p>
 <p>to remove user and its files/home folder add -r flag</p>
-<div class="highlight"><pre><span></span>sudo userdel -r <span class="o">{</span>user<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>userdel<span class="w"> </span>-r<span class="w"> </span><span class="o">{</span>user<span class="o">}</span>
+</code></pre></div>
 
 <h3>Groups</h3>
 <p>Groups organize users permissions. When a file/folder is created it belongs by default to the user's primary group. Users that share the same group have the permissions set by the file/folder group permissions. </p>
 <p>create new group <code>groupadd {groupname}</code></p>
 <p><strong>How to change a folder owner and group</strong></p>
-<div class="highlight"><pre><span></span>chown <span class="o">{</span>user<span class="o">}</span>:<span class="o">{</span>group<span class="o">}</span> <span class="o">{</span>target<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>chown<span class="w"> </span><span class="o">{</span>user<span class="o">}</span>:<span class="o">{</span>group<span class="o">}</span><span class="w"> </span><span class="o">{</span>target<span class="o">}</span>
+</code></pre></div>
 
 <p>To use recursivly apply the <code>-R</code> flag</p>
 <p><strong>How to see user's groups</strong></p>
-<div class="highlight"><pre><span></span>groups <span class="o">{</span>user<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>groups<span class="w"> </span><span class="o">{</span>user<span class="o">}</span>
+</code></pre></div>
 
 <p><strong>Change primary group</strong></p>
-<div class="highlight"><pre><span></span>chgrp <span class="o">{</span>newgroup<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>chgrp<span class="w"> </span><span class="o">{</span>newgroup<span class="o">}</span>
+</code></pre></div>
 
 <h3>SSH</h3>
 <p>Read attlassian article about ssh keys - <a href="https://confluence.atlassian.com/bitbucket/set-up-an-ssh-key-728138079.html#SetupanSSHkey-ssh2">attlassian link</a></p>
 <p>Generate ssh private/public keys:</p>
-<div class="highlight"><pre><span></span>ssh-keygen
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>ssh-keygen
+</code></pre></div>
 
 <p><strong>Configuring ssh settings</strong>
 SSH settings are found at /etc/ssh/sshd_config:</p>
-<div class="highlight"><pre><span></span>PasswordAuthentication no
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>PasswordAuthentication<span class="w"> </span>no
+</code></pre></div>
 
 <p>Settings that override the global settings for matching IP addresses only</p>
-<div class="highlight"><pre><span></span>Match address <span class="m">192</span>.0.2.0/24
-PasswordAuthentication yes
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>Match<span class="w"> </span>address<span class="w"> </span><span class="m">192</span>.0.2.0/24
+PasswordAuthentication<span class="w"> </span>yes
+</code></pre></div>
 
 <p>Tell the sshd service to reload its configuration:</p>
-<div class="highlight"><pre><span></span>service ssh reload
-</pre></div>
+<div class="highlight"><pre><span></span><code>service<span class="w"> </span>ssh<span class="w"> </span>reload
+</code></pre></div>
 
-
+<h4>SSH Agent</h4>
+<p><code>eval $(ssh-agent)</code> will start the ssh-agent
+- show all identities <code>ssh-add -l</code>
+- add identity <code>ssh-add &lt;path&gt;</code>
+- remove identity <code>ssh-add -D &lt;ssh key path&gt;</code></p>
 <h3>Investigate Processes</h3>
 <p>To show processes and their owners use <code>ps -ef | grep nginx</code></p>
+<p>To kill / stop a process use <code>kill -15 {pid}</code></p>
+<p>To automatically kill with grep:
+<code>kill -9 $(ps aux | grep '[p]ython csp_build.py' | awk '{print $2}')</code></p>
 <h3>Ufw (firewall)</h3>
-<div class="highlight"><pre><span></span>sudo ufw status verbose
-sudo ufw <span class="nb">enable</span>
-sudo ufw allow http
-sudo ufw allow https
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>verbose
+sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span>
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>http
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>https
 ...
-sudo ufw default deny incoming
-sudo ufw default allow outgoing
-sudo ufw allow ssh
-sudo ufw allow <span class="m">22</span>
-sudo ufw allow from <span class="m">15</span>.15.15.51
-</pre></div>
-
+sudo<span class="w"> </span>ufw<span class="w"> </span>default<span class="w"> </span>deny<span class="w"> </span>incoming
+sudo<span class="w"> </span>ufw<span class="w"> </span>default<span class="w"> </span>allow<span class="w"> </span>outgoing
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>ssh
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">22</span>
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>from<span class="w"> </span><span class="m">15</span>.15.15.51
+</code></pre></div>
 
 <h3>Investigate ports</h3>
-<p>see all ports</p>
-<div class="highlight"><pre><span></span>sudo netstat -tulpn
-</pre></div>
-
-
+<p>Read all about ports (here)[https://www.journaldev.com/34113/opening-a-port-on-linux]</p>
+<p>See all opened ports with <code>sudo netstat -tulpn</code>
+Check for existing sockets with <code>ss -lntu</code></p>
 <h3>tmux</h3>
 <p>A terminal multiplexer (simulates multiple terminals inside one)</p>
 <p><strong>Fix garbled screen</strong></p>
 <ul>
 <li>create .tmux.conf:</li>
 </ul>
-<div class="highlight"><pre><span></span>sudo tmux show -g <span class="p">|</span> cat &gt; /etc/.tmux.conf
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tmux<span class="w"> </span>show<span class="w"> </span>-g<span class="w"> </span><span class="p">|</span><span class="w"> </span>cat<span class="w"> </span>&gt;<span class="w"> </span>/etc/.tmux.conf
+</code></pre></div>
 
 <ul>
 <li>add this:</li>
 </ul>
-<div class="highlight"><pre><span></span><span class="nb">set</span> -as terminal-overrides <span class="s1">&#39;,*:indn@&#39;</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code><span class="nb">set</span><span class="w"> </span>-as<span class="w"> </span>terminal-overrides<span class="w"> </span><span class="s1">&#39;,*:indn@&#39;</span>
+</code></pre></div>
 
 <h3>Access address or port (curl, wget)</h3>
-<div class="highlight"><pre><span></span>curl <span class="o">{</span>address<span class="o">}</span>:<span class="o">{</span>port<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span><span class="o">{</span>address<span class="o">}</span>:<span class="o">{</span>port<span class="o">}</span>
+</code></pre></div>
 
 <h3>Filesystem</h3>
 <h3>Empty file without removing</h3>
-<div class="highlight"><pre><span></span>truncate -s <span class="m">0</span> filename
-&gt; file.txt
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>truncate<span class="w"> </span>-s<span class="w"> </span><span class="m">0</span><span class="w"> </span>filename
+&gt;<span class="w"> </span>file.txt
+</code></pre></div>
 
 <p><strong>symlinks</strong></p>
 <p>Resources to read about it:</p>
@@ -299,39 +281,128 @@ sudo ufw allow from <span class="m">15</span>.15.15.51
 <p>Verify the created symlink with <code>ls -l file1 link1</code></p>
 <p><strong>IMPORTANT</strong>: provide full path to file and links not relative to cwd</p>
 <h3>Mount/Unmount drives</h3>
-<div class="highlight"><pre><span></span><span class="err">fdisk -l</span>
-<span class="err">sudo mount /dev/sdb1 /media/usb-drive/</span>
-</pre></div>
+<div class="highlight"><pre><span></span><code><span class="nv">sudo</span><span class="w"> </span><span class="nv">fdisk</span><span class="w"> </span><span class="o">-</span><span class="nv">l</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nv">sed</span><span class="w"> </span><span class="o">-</span><span class="nv">e</span><span class="w"> </span><span class="s1">&#39;/Disk \/dev\/loop/,+5d&#39;</span>
+<span class="nv">sudo</span><span class="w"> </span><span class="nv">mount</span><span class="w"> </span><span class="o">/</span><span class="nv">dev</span><span class="o">/</span><span class="nv">sdb1</span><span class="w"> </span><span class="o">/</span><span class="nv">media</span><span class="o">/</span><span class="nv">usb</span><span class="o">-</span><span class="nv">drive</span><span class="o">/</span>
+<span class="nv">sudo</span><span class="w"> </span><span class="nv">umount</span><span class="w"> </span><span class="o">/</span><span class="nv">dev</span><span class="o">/</span><span class="nv">sdb1</span>
+</code></pre></div>
 
-
+<p>To format a drive: <code>sudo mkfs.ntfs /dev/sdb1</code>
+Make sure it's unmounted</p>
 <h3>System check</h3>
 <p><strong>Disk space</strong></p>
-<p>Executing <code>df -h</code> will show space information in human readable format</p>
+<p>Show all partitions and their size <code>lsblk -e7</code> while excluding snap volumes
+Executing <code>df -h</code> will show space information in human readable format</p>
+<p>Use <code>ncdu</code></p>
 <p><strong>Available memory</strong></p>
-<div class="highlight"><pre><span></span>free -m
-vmstat -s
+<div class="highlight"><pre><span></span><code>free<span class="w"> </span>-m
+vmstat<span class="w"> </span>-s
 htop
-</pre></div>
-
+</code></pre></div>
 
 <h3>Snaps</h3>
 <p>Snap is the new package management software with which Ubuntu wants to replace <code>apt</code>
 Article about managing it is here: <a href="https://www.freecodecamp.org/news/managing-ubuntu-snaps/">ubuntu snaps</a></p>
 <p><strong>List all snap services</strong></p>
-<div class="highlight"><pre><span></span>snap services
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>snap<span class="w"> </span>services
+</code></pre></div>
 
 <p><strong>Stop service</strong></p>
-<div class="highlight"><pre><span></span>sudo snap stop -disable <span class="o">{</span>servicename<span class="o">}</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>snap<span class="w"> </span>stop<span class="w"> </span>-disable<span class="w"> </span><span class="o">{</span>servicename<span class="o">}</span>
+</code></pre></div>
 
 <h3>Searching through the filesystem</h3>
 <p>A good guide on how to use <code>find</code> command is <a href="https://www.geeksforgeeks.org/find-command-in-linux-with-examples/">here</a> \
 General search for a file. example <code>find {path} -name *.txt</code></p>
+<h3>Through a file</h3>
+<p><code>grep {text} file</code></p>
 <h3>Handle machine state</h3>
 <p>Restart immediately using <code>sudo shutdown -r 0</code></p>
+<h3>Passing Commands</h3>
+<p>Passing input by stdin <code>ls | wc -l</code>
+This will count the lines in the output of ls</p>
+<p>Passing input by command line arguments <code>wc -l $(ls)</code>
+This will count lines in the list of files printed by ls</p>
+<h3>Managing Space</h3>
+<p>If you're using ubuntu snaps packages and docker chances are your packages and downloaded images/volumes will clutter up the disk space. Periodically is good to do a "spring cleaning" to avoid situations where you get prompted "you ran out of space!".</p>
+<p>Follow these steps for the "spring cleaning":
+1. Check available space
+- we are using <code>df</code> and <code>du</code>
+<code>df -h</code>                 - show a summary of all mounted filesystems
+<code>du -h --max-depth=1 \</code> - show the calculated used space of the root directory </p>
+<p><code>sudo du -h --max-depth=1 /usr/lib | sort -h</code></p>
+<ol>
+<li>
+<p>Clear up the usual (temp files, trash, logs, old packages..)
+Use the utility <code>bleachbit</code> to clean up unimportant files</p>
+</li>
+<li>
+<p>Clear up Docker
+<code>docker system df</code>      - show a disk usage summary
+<code>docker system prune</code>   - clear any unused containers, images or volumes (!make sure you run the containers you want to keep)</p>
+</li>
+<li>
+<p>Clear up Snap
+<code>snap remove {packagename}</code></p>
+</li>
+</ol>
+<h3>Archiving/Zipping .tar .zip</h3>
+<p>make zip archive: <code>zip -r {dest_file} {folder_path}</code></p>
+<p><code>tar --create --file=archive.tar file1 file2 file3</code></p>
+<p>extract tar archive:</p>
+<p><code>tar -xf archive.tar</code></p>
+<p><code>tar -xf archive.tar -C /path/to/destination</code></p>
+<p>extract .xz archive <code>unxz {name}</code></p>
+<p><em>securing a folder with password encryption</em>
+We are not using zip because its encryption is not strong enough. Instead we are using (7zip)[https://7ziphelp.com/7zip-command-line]</p>
+<p>Add
+<code>7z a -p -mhe=on archiveName.7z /path/to/directory</code></p>
+<p>Extract
+<code>7z x test.7z</code></p>
+<h3>Clear DNS cache</h3>
+<p>This is requied after updating <code>/etc/hosts</code> file: <code>sudo systemd-resolve --flush-caches</code></p>
+<h1>time date datetime</h1>
+<p><code>sudo dpkg-reconfigure tzdata</code></p>
+<h2>scp command</h2>
+<p>Used to copy files from remote hosts</p>
+<p>For example to copy a file named file.txt from a remote server with IP 10.10.0.2 run the following command:
+<code>scp -P {port} {remote_username}@{remote ip}:/remote/file.txt /local/directory</code></p>
+<p>To copy a file from local to a remote place:
+<code>scp /path/to/local/file username@remote_ip:/path/to/remote/directory</code></p>
+<h1>Logging</h1>
+<p>All kinds of logs <code>dmesg</code>
+See current logs <code>journalctl</code></p>
+<h1>i3wm</h1>
+<p>i3-msg to send messages to i3wm: <code>https://www.mankier.com/1/i3-msg</code>
+<code>i3-msg -t command {}</code></p>
+<p>i3-wm interface: <code>https://i3wm.org/docs/ipc.html#_command_reply</code></p>
+<p>start i3-status</p>
+<h1>Run at startup</h1>
+<p>If you want it to be global, modify</p>
+<p>/etc/profile 
+or add a script to</p>
+<p>/etc/profile.d
+If you want it to be user-specific, modify</p>
+<p>~/.profile</p>
+<h1>Git get commits diff</h1>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>fetch
+git<span class="w"> </span>log<span class="w"> </span>v10.1.0..origin/master<span class="w"> </span>--oneline<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">&#39;s/^\S*\s//&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s1">&#39;^Merge pull request&#39;</span>
+</code></pre></div>
+
+<h1>Bluetooth</h1>
+<p>Use cli to connect to bluetooth</p>
+<div class="highlight"><pre><span></span><code>bluetoothctl
+devices
+scan<span class="w"> </span>on
+pair<span class="w"> </span><span class="m">34</span>:88:5D:51:5A:95<span class="w"> </span><span class="o">(</span><span class="m">34</span>:88:5D:51:5A:95<span class="w"> </span>is<span class="w"> </span>my<span class="w"> </span>device<span class="w"> </span>code,replace<span class="w"> </span>it<span class="w"> </span>with<span class="w"> </span>yours<span class="o">)</span>
+trust<span class="w"> </span><span class="m">34</span>:88:5D:51:5A:95
+connect<span class="w"> </span><span class="m">34</span>:88:5D:51:5A:95
+</code></pre></div>
+
+<h1>lsof (list open files)</h1>
+<p>https://www.howtogeek.com/426031/how-to-use-the-linux-lsof-command/</p>
+<h1>Google drive:</h1>
+<p>label is in <code>~/.gdfuse/</code>
+mount with label: <code>google-drive-ocamlfuse -label vldmr ~/Documents/gdrive</code></p>
         <div class="tags">
 <a href="/tag/linux.html">linux</a><a href="/tag/unix.html">unix</a><a href="/tag/cheatsheet.html">cheatsheet</a>        </div>
     </div>
