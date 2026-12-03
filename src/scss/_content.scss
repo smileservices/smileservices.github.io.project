@@ -70,11 +70,14 @@
  }
 }
 
-code {
+// Inline code only. Code inside a highlighted block is styled by .highlight.
+:not(pre) > code {
   background-color: #e3e7df;
   color: #343642;
   padding: $padding-sm/3 $padding-md/2;
   border-radius: 0.188rem;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.875em;
 }
 
 .tags {

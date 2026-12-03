@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <title>Go vs Python: choosing the right tool for the job</title>
+
+    <link type="text/css" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Mono:300,400,500,700">
+    <link href="/theme/css/main.css" rel="stylesheet">
+    <link href="/theme/icons/style.css" rel="stylesheet">
+<link href="/theme/css/code_blocks/darkly.css" rel="stylesheet">
+
+
+
+
+
+<meta name="description" content="Go and Python optimize for different things. A practical comparison of the execution model, concurrency, typing, ecosystem, and...">
+
+<meta name="author" content="vladimir gorea">
+
+<meta name="tags" content="go">
+<meta name="tags" content="python">
+<meta name="tags" content="performance">
+<meta name="tags" content="concurrency">
+<meta name="tags" content="backend">
+<meta name="tags" content="comparison">
+
+    <meta property="og:locale" content="">
+    <meta property="og:site_name" content="smile services">
+
+<meta property="og:type" content="article">
+<meta property="article:author" content="/author/vladimir-gorea.html">
+<meta property="og:url" content="/blog/2026-12-03-go-vs-python.html">
+<meta property="og:title" content="Go vs Python: choosing the right tool for the job">
+<meta property="article:published_time" content="2026-12-03 10:00:00+01:00">
+<meta property="og:description" content="Go and Python optimize for different things. A practical comparison of the execution model, concurrency, typing, ecosystem, and...">
+
+<meta property="og:image" content="/theme/images/post-bg.jpg">
+    <link rel="icon" type="image/png" href="/theme/images/logo.svg">
+</head>
+
+<body>
+<nav>
+    <div class="left-side">
+        <a class="logo" href="/">
+            <img src="/theme/images/logo.svg" alt="">
+            SmileServices.dev
+        </a>
+    </div>
+    <div class="right-side">
+        <div class="menu-container" id="navbar-menu">
+            <ul class="nav-menu mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/trustnet.html">Showcases</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/#process">Work Process</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/blog">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link cta-button" onclick="openModal('modal-contact')">Contact</a>
+                </li>
+            </ul>
+        </div>
+        <div class="toggle-nav-menu" onclick="document.getElementById('navbar-menu').classList.toggle('open')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="12" viewBox="0 0 20 12" fill="none">
+                <path d="M0 0.137695H20V2.1377H0V0.137695Z" fill="black"/>
+                <path d="M4 5H20V7H4V5Z" fill="black"/>
+                <path d="M20 9.8623H8V11.8623H20V9.8623Z" fill="black"/>
+            </svg>
+        </div>
+    </div>
+</nav><header class="blog">
+    <div class="left-side">
+        <h1>Blog</h1>
+    </div>
+    <div class="right-side">
+        <div class="subtext">
+            <h3>Cost effective solutions</h3>
+            <h3>Productive meetings with fast deliveries</h3>
+            <h3>24/7 support with sameday response</h3>
+        </div>
+    </div>
+</header>
+<!-- Post Content -->
+<section class="article">
+    <div class="wrapper-article">
+        <div class="header">
+            <h2>Go vs Python: choosing the right tool for the job</h2>
+            <div class="subheading">
+                
+            </div>
+            <div class="smalltext">
+            <span class="meta">Posted by
+                <a href="/author/vladimir-gorea.html">vladimir gorea</a>
+             on Do 03 Dezember 2026</span>
+<span class="meta">Updated on Do 03 Dezember 2026</span>            </div>
+        </div>
+        <h3>Intro</h3>
+<p>"Go or Python?" is usually asked as if one of them has to win. They do not -
+they optimize for different things. Go trades expressiveness for predictable
+performance, real parallelism, and tiny static binaries. Python trades raw speed
+for a large ecosystem and the fastest path from idea to working code.</p>
+<p>The useful question is not which language is better, but which runtime shape and
+which team you actually have.</p>
+<h3>Execution model and performance</h3>
+<p>Go compiles to a native static binary. There is no interpreter and no JIT
+warm-up, so startup is measured in milliseconds. Python runs on CPython, which
+interprets bytecode: fine for I/O-bound work, but a hot CPU-bound loop is often
+an order of magnitude slower than the Go equivalent. Ignore single-benchmark
+multipliers and measure your own workload.</p>
+<p>The GIL is the other half of the story. Only one thread executes Python bytecode
+at a time, so threads help with I/O but not with CPU. Real CPU parallelism needs
+multiprocessing or a native extension.</p>
+<h3>Concurrency</h3>
+<p>Go's goroutines are cheap - a few kilobytes of stack that grows on demand - and
+the runtime scheduler multiplexes them onto OS threads. Channels and
+<code>context.Context</code> make fan-out, pipelines, and cancellation straightforward to
+write and to reason about.</p>
+<p>Python's <code>asyncio</code> is excellent for high-concurrency I/O. It is cooperative and
+single-threaded: every blocking call must be awaited correctly or the whole loop
+stalls. For CPU parallelism Python falls back to multiprocessing or C extensions.</p>
+<h3>Typing and developer experience</h3>
+<p>Go is statically typed with a deliberately small language and a very fast
+compiler. Interfaces are satisfied implicitly, so duck typing still works, and
+generics have been available since 1.18. Refactors are safe because the compiler
+catches breakage before runtime.</p>
+<p>Python is dynamic. Type hints plus mypy or pyright recover much of the safety,
+but they are optional and unenforced at runtime. In exchange, Python prototypes
+faster and often reads closer to pseudocode.</p>
+<h3>Ecosystem</h3>
+<p>Python owns data, machine learning, science, and scripting: numpy, pandas,
+PyTorch, FastAPI, Django. Go owns cloud-native and infrastructure work: Docker,
+Kubernetes, Terraform, Prometheus, with an excellent standard library for HTTP,
+TLS, and networking.</p>
+<h3>Deployment and operations</h3>
+<p>A Go service ships as a single statically linked binary - often a tiny container,
+sometimes none at all - and cross-compiles without ceremony. Python needs an
+interpreter and a dependency environment (venv, uv, or a container). Go carries
+a garbage collector and a larger baseline memory footprint; Python starts lean
+but grows quickly once data libraries are loaded.</p>
+<h3>When to pick Go</h3>
+<ul>
+<li>High-throughput network services with many concurrent connections.</li>
+<li>Latency-sensitive or CPU-bound backend work.</li>
+<li>CLIs, agents, and infrastructure tooling.</li>
+<li>Small containers, fast cold starts, and static binaries.</li>
+<li>Teams that value a small language and compiler-enforced consistency.</li>
+</ul>
+<h3>When to pick Python</h3>
+<ul>
+<li>Data, ML, analytics, and scientific computing.</li>
+<li>Automation, glue scripts, and one-off tooling.</li>
+<li>Rapid prototyping and MVPs where iteration speed dominates.</li>
+<li>Problems with a mature Python library and no Go equivalent.</li>
+<li>Teams already fluent in Python and shipping successfully.</li>
+</ul>
+<h3>The hybrid option</h3>
+<p>A common and healthy pattern is Go for the hot request path and Python for the
+data/ML pipelines behind gRPC or a queue. Keep the boundary explicit: a polyglot
+repository costs extra tooling, CI, and hiring effort.</p>
+<h3>Decision checklist</h3>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Go</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU parallelism</td>
+<td>Real, via goroutines</td>
+<td>Needs processes/extensions</td>
+</tr>
+<tr>
+<td>Startup</td>
+<td>Milliseconds</td>
+<td>Interpreter warm-up</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Single binary</td>
+<td>Interpreter + deps</td>
+</tr>
+<tr>
+<td>Typing</td>
+<td>Static, enforced</td>
+<td>Optional hints</td>
+</tr>
+<tr>
+<td>Ecosystem</td>
+<td>Infra, networking, CLIs</td>
+<td>Data, ML, scripting</td>
+</tr>
+<tr>
+<td>Best fit</td>
+<td>Concurrent services</td>
+<td>Data and glue</td>
+</tr>
+</tbody>
+</table>
+<h3>Conclusion</h3>
+<p>Pick Go when runtime shape and operational simplicity drive the decision. Pick
+Python when the ecosystem or iteration speed does. Both are maintainable in the
+right hands, and the expensive decision is a rewrite - so match the workload and
+the team you have, not the language someone wants to learn.</p>
+        <div class="tags">
+<a href="/tag/go.html">go</a><a href="/tag/python.html">python</a><a href="/tag/performance.html">performance</a><a href="/tag/concurrency.html">concurrency</a><a href="/tag/backend.html">backend</a><a href="/tag/comparison.html">comparison</a>        </div>
+    </div>
+</section>
+
+<section class="cta cta-noodles">
+    <div id="cta">
+        <section class="bg bg-cta">
+            <div class="wrapper-cta">
+                <div class="header header-cta">
+                    <a class="logo" href="/">
+                        <img src="/theme/images/logo_cta.png" alt="">
+                    </a>
+                    <h2>What’s your Project About?</h2>
+                    <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+
+<a onclick="openModal('modal-project')" class="cta-button">Tell Us About Your Project</a>                </div>
+                <div class="project">
+                    <div class="image">
+                        <a>
+                            <img src="/theme/images/abstract_cta.png" alt="">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
+<footer>
+    <div class="left-side">
+        <a class="logo" href="/">
+            <img src="/theme/images/logo.svg" alt="">
+            SmileServices.dev
+        </a>
+        <div class="small">© 2020, smileservices.dev All Rights Reserved.</div>
+    </div>
+    <div class="right-side">
+        <a href="/#showcases">Showcases</a>
+        <a href="/#process">Work Process</a>
+        <a href="/blog">Blog</a>
+        <a onclick="openModal('modal-contact')">Contact</a>
+    </div>
+</footer><div class="modal-container" onclick="closeModal()">
+<div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close icon-close" onclick="closeModal()"></span>
+<div class="content" id="modal-project">
+    <div class="header">
+        <h3>What's Your Project Like?</h3>
+        <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+    </div>
+
+    <form action="https://formspree.io/mnqgorpj" method="POST">
+        <input type="email" name="_replyto" required placeholder="your email"/>
+        <textarea name="message" cols="30" rows="7" placeholder="your message" required></textarea>
+        <button>Send</button>
+    </form>
+</div>
+</div>
+</div><div class="modal-container" onclick="closeModal()">
+<div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close icon-close" onclick="closeModal()"></span>
+<div class="content" id="modal-contact">
+    <div class="header">
+        <h3>We'll Respond ASAP</h3>
+        <div class="subheading">We would love to know about your line of business and how we can help you grow!</div>
+    </div>
+
+    <form action="https://formspree.io/mnqgorpj" method="POST">
+        <input type="email" name="_replyto" required placeholder="your email"/>
+        <textarea name="message" cols="30" rows="4" placeholder="your message" required></textarea>
+        <button>Send</button>
+    </form>
+
+    <div class="company-info">
+        <div class="header">
+            <h4>SC Smile Services SRL</h4>
+            <p>Registered in EU, Romania</p>
+            <p>Bucharest, Aleea Zorelelor no 6</p>
+        </div>
+        <div class="subheading">
+            <p>Operating since December 2009</p>
+            <p>VAT - VIES RO26286942</p>
+        </div>
+    </div>
+</div>
+</div>
+</div><script>
+    function openModal(id) {
+        document.getElementsByTagName('body')[0].classList.add('has-modal');
+        document.getElementById(id).parentNode.parentNode.classList.add('open');
+    }
+    function closeModal() {
+        document.getElementsByTagName('body')[0].classList.remove('has-modal');
+        Array.from(document.getElementsByClassName('modal-container open'))
+            .map(modal=>modal.classList.remove('open'));
+    }
+</script>
+</body>
+
+</html>
